@@ -1,6 +1,19 @@
+# Copy to .github/workflows/docs-pipeline.yml in a board repo.
+#
+# The `pull_request` trigger is the important part. The fleet previously ran ERC
+# and DRC only on `push: main` -- so hardware checks ran *after* a change had
+# already merged. They could report that main was broken; they could never stop
+# it from breaking. A gate that only fires post-merge is a notification, not a gate.
+
 name: Docs Pipeline
 
 on:
+  pull_request:
+    paths:
+      - "hardware/**"
+      - "docs/**"
+      - "scripts/**"
+      - ".github/workflows/**"
   push:
     branches: [main]
     paths:
@@ -10,19 +23,23 @@ on:
       - ".github/workflows/**"
   workflow_dispatch:
 
+# Read-only unless a job needs more: each called workflow limits its own token, and a caller's grant caps it.
+permissions:
+  contents: read
+
 jobs:
   kibot:
-    uses: feastorg/bread-infra/.github/workflows/kibot-ci.yml@main
+    uses: feastorg/bread-infra/.github/workflows/kibot-ci.yml@v1.12.0
 
-  gen-kibot-index:
-    uses: feastorg/bread-infra/.github/workflows/publish-kibot.yml@main
+  # The board's Pages site: its KiBot outputs, renders and case, and redirects to its pages on
+  # feastorg.github.io, which publishes its docs. Only for the canonical branch.
+  deploy-pages:
+    if: github.event_name != 'pull_request'
+    uses: feastorg/bread-infra/.github/workflows/deploy-pages.yml@v1.12.0
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     needs: [kibot]
     with:
       kibot_run_id: ${{ needs.kibot.outputs.kibot_run_id }}
-
-  deploy-pages:
-    uses: feastorg/bread-infra/.github/workflows/deploy-pages.yml@main
-    needs: [gen-kibot-index]
-    with:
-      kibot_run_id: ${{ needs.kibot.outputs.kibot_run_id }}
-      commit_sha: ${{ needs.gen-kibot-index.outputs.kibot_index_sha }}
