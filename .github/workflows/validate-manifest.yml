@@ -13,7 +13,7 @@ on:
 
 jobs:
   validate-manifest:
-    uses: feastorg/bread-infra/.github/workflows/validate-manifest.yml@schema-grain-v1.0
+    uses: feastorg/bread-infra/.github/workflows/validate-manifest.yml@v1.21.17
     with:
       manifest_path: "grain.yaml"
-      schema_ref: "schema-grain-v1.0"
+      schema_ref: "schema-v2.5"

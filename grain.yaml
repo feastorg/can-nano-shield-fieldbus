@@ -1,15 +1,15 @@
-grain_schema_version: "1.0"
+grain_schema_version: "1.1"
 
 # ── Identity ──────────────────────────────────────────────────────────────────
 id: "can-nano-shield-fieldbus"
 name: "CAN Nano Shield (Fieldbus)"
 status: "prototype"
 category: "shield"
-summary: "Arduino Nano-form-factor CAN bus shield with on-board PoL regulation, designed for industrial fieldbus applications."
+summary: "Nano CAN bus shield with an RJ45 jack and a protected 12 V or 24 V field supply that powers the Nano."
 
 # ── Versioning ────────────────────────────────────────────────────────────────
 version:
-  hardware: null
+  hardware: "r2"
 
 # ── Licensing ─────────────────────────────────────────────────────────────────
 license:
@@ -32,6 +32,91 @@ related_slices: null
 hardware:
   form_factor: "arduino-nano-shield"
   pcb_layers: 2
+  exceptions:
+    - item: "jlc_side:C1"
+      reason: &bottom "every JLC part is on B.Cu, so the order stays one-sided; F.Cu is under the Nano"
+    - item: "jlc_side:C2"
+      reason: *bottom
+    - item: "jlc_side:C3"
+      reason: *bottom
+    - item: "jlc_side:C4"
+      reason: *bottom
+    - item: "jlc_side:C5"
+      reason: *bottom
+    - item: "jlc_side:C6"
+      reason: *bottom
+    - item: "jlc_side:C8"
+      reason: *bottom
+    - item: "jlc_side:C11"
+      reason: *bottom
+    - item: "jlc_side:C12"
+      reason: *bottom
+    - item: "jlc_side:C13"
+      reason: *bottom
+    - item: "jlc_side:C15"
+      reason: *bottom
+    - item: "jlc_side:C16"
+      reason: *bottom
+    - item: "jlc_side:C18"
+      reason: *bottom
+    - item: "jlc_side:D1"
+      reason: *bottom
+    - item: "jlc_side:D2"
+      reason: *bottom
+    - item: "jlc_side:D3"
+      reason: *bottom
+    - item: "jlc_side:D4"
+      reason: *bottom
+    - item: "jlc_side:D5"
+      reason: *bottom
+    - item: "jlc_side:D6"
+      reason: *bottom
+    - item: "jlc_side:F1"
+      reason: *bottom
+    - item: "jlc_side:L1"
+      reason: *bottom
+    - item: "jlc_side:Q1"
+      reason: *bottom
+    - item: "jlc_side:Q2"
+      reason: *bottom
+    - item: "jlc_side:R2"
+      reason: *bottom
+    - item: "jlc_side:R7"
+      reason: *bottom
+    - item: "jlc_side:R8"
+      reason: *bottom
+    - item: "jlc_side:R9"
+      reason: *bottom
+    - item: "jlc_side:R10"
+      reason: *bottom
+    - item: "jlc_side:R11"
+      reason: *bottom
+    - item: "jlc_side:R12"
+      reason: *bottom
+    - item: "jlc_side:R13"
+      reason: *bottom
+    - item: "jlc_side:R14"
+      reason: *bottom
+    - item: "jlc_side:R15"
+      reason: *bottom
+    - item: "jlc_side:R16"
+      reason: *bottom
+    - item: "jlc_side:R17"
+      reason: *bottom
+    - item: "jlc_side:R18"
+      reason: *bottom
+    - item: "jlc_side:Rt1"
+      reason: *bottom
+    - item: "jlc_side:Rt2"
+      reason: *bottom
+    - item: "jlc_side:U1"
+      reason: *bottom
+    - item: "jlc_side:U2"
+      reason: *bottom
+    - item: "jlc_side:U3"
+      reason: *bottom
+    - item: "jlc_side:Y1"
+      reason: *bottom
 
 # ── Firmware ──────────────────────────────────────────────────────────────────
 firmware: null
@@ -39,4 +124,4 @@ firmware: null
 # ── Metadata ──────────────────────────────────────────────────────────────────
 metadata:
   tags: ["can", "mcp2515", "tja1051", "fieldbus", "shield", "nano", "pol"]
-  updated: "2026-06-12"
+  updated: "2026-12-23"
