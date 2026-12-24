@@ -223,7 +223,7 @@ State on 2026-12-24, for the board with JP12, JP13 and R3:
   "Ready to order".
 - [ ] **BOM:** `validate_board.py --prefab` passes: 51 fitted parts, each with an MPN and a source, and a placement
   row for every part JLC places. Open: JLC's stock on the day, and that the eight parts soldered by hand can be bought.
-- [x] **DRC and ERC** (KiCad 10.0.8): 0 errors, 0 unconnected, 0 parity issues; 31 DRC and 11 ERC warnings, for
+- [x] **DRC and ERC** (KiCad 10.0.8): 0 errors, 0 unconnected, 0 parity issues. The warnings are for
   library copies and silkscreen.
 - [x] **Case and outline:** no case is made for this shield, and `--format enforce` has nothing to check.
 - [x] **Footprints:** the pads of every part JLC places agree with JLC's own footprint for it.
