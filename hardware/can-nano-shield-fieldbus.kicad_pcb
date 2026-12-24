@@ -7356,7 +7356,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/ds40740.pdf"
+		(property "Datasheet" "~"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -7384,7 +7384,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Manufacturer" "Diodes"
+		(property "Manufacturer" "Littelfuse"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -7398,7 +7398,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "SMBJ30AQ-13-F"
+		(property "MPN" "SMBJ30A"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -7412,7 +7412,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C1976461"
+		(property "LCSC" "C83851"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")

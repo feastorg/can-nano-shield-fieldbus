@@ -16614,7 +16614,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/ds40740.pdf"
+		(property "Datasheet" "~"
 			(at 81.28 232.41 0)
 			(hide yes)
 			(show_name no)
@@ -16636,7 +16636,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes"
+		(property "Manufacturer" "Littelfuse"
 			(at 81.28 232.41 0)
 			(hide yes)
 			(show_name no)
@@ -16647,7 +16647,7 @@
 				)
 			)
 		)
-		(property "MPN" "SMBJ30AQ-13-F"
+		(property "MPN" "SMBJ30A"
 			(at 81.28 232.41 0)
 			(hide yes)
 			(show_name no)
@@ -16658,7 +16658,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C1976461"
+		(property "LCSC" "C83851"
 			(at 81.28 232.41 0)
 			(hide yes)
 			(show_name no)
