@@ -19,6 +19,13 @@ The Nano plugs into the top, clear of the jack. The version with a 3-pin JST con
 > damage a 3.3 V Nano. Cut JP6's 1-2 side first, then bridge 2-3. Never leave both sides closed: that shorts 5V to
 > 3V3. Do not use a 5 V Nano with JP6 at 3V3: its outputs exceed the MCP2515's limit of VDD + 1.0 V.
 
+> **NOT FOR SLICE_STPC OR STEPPER-ENCODER.** Their encoder ports use the same jack. A cable from this bus puts the
+> field supply across one of their signal pairs and can destroy the ports. Label both ends of every cable.
+
+> **Straight cables only.** In a cable with the pins reversed, 1 to 8, the field supply lands across CAN_H and CAN_L:
+> 4.6 W in Rt1 and Rt2 at 24 V, which are 0.125 W parts, and F1 does not see it. Before you connect the supply, check that
+> pin 1 goes to pin 1 and pin 8 to pin 8.
+
 ## Pinout
 
 RJ45 jack, J4, in the order of CiA's RJ45 table:
@@ -29,7 +36,7 @@ RJ45 jack, J4, in the order of CiA's RJ45 table:
 | 2 | CAN_L |
 | 3, 7 | GND |
 | 4 | Open. JP9 connects it to SYNC (1-2) or GND (2-3) |
-| 5 | Open. JP10 connects it to E-stop |
+| 5 | Open. JP10 and JP13 connect it to E-stop |
 | 6, shell | Shield, to GND through JP11 (closed as made) |
 | 8 | CAN_V+, 12 V or 24 V in |
 
@@ -40,12 +47,16 @@ Nano pins used:
 
 | Nano pin | Signal | To free the pin |
 | --- | --- | --- |
-| D2 | MCP2515 INT, active low | cut JP4 |
-| D3 | MCP2515 CS, 10k pull-up | cut JP3 |
-| D4 | E-stop input | not a free fast pin: R13 (100k), C18 (100 nF) and D5's clamp stay on it with JP10 open |
-| D5 | SYNC | leave JP9 open; D6's clamp stays on it |
+| D10 | MCP2515 CS, 10k pull-up | cut JP12 |
 | D11, D12, D13 | SPI: MOSI, MISO, SCK | shared bus |
 | RST | MCP2515 RESET | cut JP5; R17 (10k) holds RESET high |
+| D3 | nothing as made; MCP2515 INT with JP4 closed | leave JP4 open |
+| D4 | nothing as made; MCP2515 CS with JP3 closed | leave JP3 open |
+| D7 | the cable's SYNC, through 10k, with JP9 closed | leave JP9 open; the clamp diode D6 stays on it |
+| D6 | nothing as made; the cable's E-stop, an input, with JP13 and JP10 closed | leave JP13 open |
+
+R3 (1 kΩ) is in series with RST: when a Nano's auto-reset releases, RST goes to about 9.7 V, and the MCP2515 allows
+VDD + 1.0 V. By [`hardware/sim/reset.cir`](hardware/sim/reset.cir), R3 cuts the current into U1 from about 140 mA to 4 mA.
 
 The board also uses the Nano's GND, 5V and 3V3 pins. The rest pass through J1 and J2 unconnected, I2C (A4, A5)
 included.
@@ -54,12 +65,39 @@ Breakout, J3: 1 INT, 2 CS, 3 RST, 4 SLT. SLT is the transceiver's silent mode: R
 normal operation, and driving it high makes the node listen only. J3 carries no power.
 
 - **E-stop** reads low when the line is low, open or unplugged, and high when another node drives it.
-  - Set D4 to `INPUT`, never `INPUT_PULLUP`: the Nano's 20 to 50 kΩ pull-up beats R13's 100k, so an open line would
+  - Close both JP10 (pin 5) and JP13 (D6).
+  - Set D6 to `INPUT`, never `INPUT_PULLUP`: the Nano's 20 to 50 kΩ pull-up beats R13's 100k, so an open line would
     read as run.
   - It is a signal, not a safety-rated stop. A short from pin 5 to CAN_V+ also reads as run.
   - The driver must be low impedance: each node loads the line with 110 kΩ to GND.
   - The input has 10k in series, clamps to GND and to the logic supply, and a 1 ms filter.
 - **SYNC** has the same 10k and clamps, without the filter. It can also drive the line, slowly.
+
+## Firmware
+
+- Set the driver for CS on D10 and a 16 MHz crystal. D10 is what the examples of
+  [arduino-mcp2515](https://github.com/autowp/arduino-mcp2515) and
+  [MCP_CAN_lib](https://github.com/coryjfowler/MCP_CAN_lib) use.
+- Poll for messages: INT is not connected as made. `mcp2515.readMessage()` polls by itself. In MCP_CAN_lib, use
+  `CAN0.checkReceive()` in place of reading the INT pin.
+
+## On a BREAD Slice
+
+The shield plugs in between the Nano and the Slice. On a Slice D2 is the E-stop, D3 the bus's INT and D4 its SYNC.
+**As made, the shield connects to none of the three.** It must stay so: the MCP2515's INT is push-pull and idles high,
+and on D2 it would hold the E-stop of the whole stack at "run".
+
+- **Fits as made**, from the Slices' Nano pins: AQDO, AQEC, AQOR, AQPH, BUCK, IOCT, LVAI, RLAY, SOLR, TEMP_NANO, VCAC and
+  VCDC. They leave D10 and D12 free, and D11 and D13 are free or carry SPI.
+- **IOAC** uses D10 for its ADC. Cut the Slice's SYNC link (its JP4), then cut JP12 here and close JP3: CS is then on D4.
+- **PRTO boards:** the same choice, by what you wired to D10.
+- **Not on another Slice.** RTDM and THRM_31855 drive D12 all the time, against the MCP2515. On GDHB, DCMT, HEAT, LEPD and
+  others D10 to D13 switch loads.
+- Close JP4 (INT on D3) only without a Slice, or on one whose INT link is cut: IOAC, IOCT, PRTO_THTA, SERV,
+  SOLR, TEMP_NANO and USBP have one.
+- **Never connect CAN_V+ on a Slice.** The cable would feed the Slice's 5 V and, back through its regulator, the 12 V bus
+  of the whole stack.
+- I have not checked that a shield and a Nano fit in a Slice's case.
 
 ## Field supply
 
@@ -111,22 +149,29 @@ All are solder jumpers.
   4.7 nF to GND at the middle, the split termination of NXP's AH1014 (62 Ω on page 75 and in §8.5). Keep
   them closed on the two boards at the ends of the bus, and cut both on every board between.
 - **Shield, JP11.** Closed as made. Cut it if the shield is grounded elsewhere.
-- **Choke bypass, JP1 and JP2.** Open. Bridge both only if T1 is not fitted.
-
-The firmware's MCP2515 driver must be set for a 16 MHz crystal.
+- **CS and INT, JP12, JP3 and JP4.** As made, JP12 is closed (CS on D10) and JP3 (CS on D4) and JP4 (INT on D3) are
+  open. Never close JP12 and JP3 together. See [On a BREAD Slice](#on-a-bread-slice).
+- **Choke, JP1, JP2 and T1.** As made, JP1 and JP2 are closed and T1 is left off, which NXP allows for this transceiver
+  (AH1014 §8.1). With a CAN line on a supply, a choke lifts U2's bus pins each time the node sends: to 55,
+  73 and 82 V for a line on 5, 12 and 24 V, against 5, 12 and 24 V without it. Their absolute maximum is ±58 V
+  ([`hardware/sim/bus_fault.cir`](hardware/sim/bus_fault.cir)). Fit T1 (Coilcraft 1812CAN-513) and cut JP1 and JP2 only
+  if noise on the bus demands it and no supply can reach the CAN lines.
 
 ## Ratings
 
 | Item | Limit | Source |
 | --- | --- | --- |
 | 5V pin | 4.5 to 5.5 V | TJA1051 VCC, NXP datasheet, Table 7 |
-| CAN bit rate | 1 Mbit/s, CAN 2.0B | MCP2515, Microchip DS20001801K |
+| CAN bit rate | 1 Mbit/s, CAN 2.0B, on a short bus with few nodes | MCP2515, Microchip DS20001801K |
 | SPI clock | 10 MHz | MCP2515, Microchip DS20001801K |
 | CAN_H, CAN_L to GND | ±24 V | D1, TI ESD2CAN24-Q1, SLVSFW5D |
 
 - **On USB alone, 5V can be too low.** A Nano on USB feeds its 5V pin through a diode, and the transceiver needs 4.5 V.
   [nano-328p](https://github.com/feastorg/nano-328p) can sit near 4.2 V, by its own README. Power the board from the
   cable or the Nano from VIN.
+- **Bit rate.** Start at 250 kbit/s or less, above all with many nodes. At 1 Mbit/s, keep each stub from the main
+  cable to a board under 0.3 m (ISO 11898-2, by AH1014). C4 and C5 (100 pF) are at the edge of what AH1014 §8.2 allows at
+  500 kbit/s, and every node adds its own.
 - A 24 V supply wired to CAN_H or CAN_L can exceed D1's ±24 V.
 
 ## Bill of materials
@@ -140,7 +185,7 @@ The schematic is the BOM: each fitted part carries its `MPN` and `LCSC`, a JLC p
   28.8 V. D2 reaches 45 V only at about 9 A, which R19 makes unlikely. It switches off when its input falls to about
   6.6 V, in place of 6.0 V, and loses less with little load.
 - By hand on the bottom: J3.
-- By hand on the top: T1, R1, C7, C9, J1, J2 and J4. Solder the small parts before J1 and J2.
+- By hand on the top: R1, R3, C7, C9, J1, J2 and J4. Solder the small parts before J1 and J2.
 - Snap the JLC panel's rails off and sand the edge before soldering the hand parts.
 
 ## Bench bring-up
@@ -158,18 +203,18 @@ Check these on the first boards:
 The pre-fab checklist and how to order from JLC are in bread-infra's
 [jlc-ordering.md](https://github.com/feastorg/bread-infra/blob/main/docs/jlc-ordering.md#pre-fab-checklist).
 
-State on 2026-12-24, for the board of 4dc584a:
+State on 2026-12-24, for the board with JP12, JP13 and R3:
 
-- [x] **Build and order sheet:** the Docs Pipeline on main is green for that commit, and its order sheet says "Ready
-  to order".
+- [ ] **Build and order sheet:** the Docs Pipeline on main is green for the board's commit, and its order sheet says
+  "Ready to order".
 - [ ] **BOM:** `validate_board.py --prefab` passes: 51 fitted parts, each with an MPN and a source, and a placement
   row for every part JLC places. Open: JLC's stock on the day, and that the eight parts soldered by hand can be bought.
-- [x] **DRC and ERC** (KiCad 10.0.8): 0 errors, 0 unconnected, 0 parity issues; 28 DRC and 9 ERC warnings, for
+- [x] **DRC and ERC** (KiCad 10.0.8): 0 errors, 0 unconnected, 0 parity issues; 29 DRC and 11 ERC warnings, for
   library copies and silkscreen.
 - [x] **Case and outline:** no case is made for this shield, and `--format enforce` has nothing to check.
 - [ ] **Footprints:** the pads of every part JLC places agree with JLC's own footprint for it. Open:
-  the lands of T1, J1, J2, J3 and J4 have not been compared with their makers' drawings.
-- [x] **Silkscreen:** the Nano's pin names, J3's labels, J4's pin 1, the names of the jumpers and JP6's sides match the nets.
+  the lands of J1, J2, J3 and J4 have not been compared with their makers' drawings.
+- [x] **Silkscreen:** the Nano's pin names, J3's labels, J4's pin 1, the jumpers and JP6's sides match the nets.
 - [x] **Open issues:** none.
 - [ ] **Renders:** not signed off yet.
 
