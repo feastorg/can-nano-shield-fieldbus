@@ -196,6 +196,10 @@ The schematic is the BOM: each fitted part carries its `MPN` and `LCSC`, a JLC p
   6.6 V, in place of 6.0 V, and loses less with little load.
 - By hand on the bottom: J3.
 - By hand on the top: R1, R3, C7, C9, J1, J2 and J4. Solder the small parts before J1 and J2.
+- J3's body stands about 0.9 mm past the board's edge and its pins about 6.7 mm, on the bottom (Samtec's TSW page F-226).
+- J4's front stands 0.3 mm past the opposite edge, and its shield springs about 0.2 mm past each long edge. The jack's
+  body is 13.1 mm tall; its top springs stand about 2 mm higher, scaled from the drawing (Connfly
+  C-DS1128-09-XXXX-X-B).
 - Snap the JLC panel's rails off and sand the edge before soldering the hand parts.
 
 ## Bench bring-up
@@ -219,11 +223,20 @@ State on 2026-12-24, for the board with JP12, JP13 and R3:
   "Ready to order".
 - [ ] **BOM:** `validate_board.py --prefab` passes: 51 fitted parts, each with an MPN and a source, and a placement
   row for every part JLC places. Open: JLC's stock on the day, and that the eight parts soldered by hand can be bought.
-- [x] **DRC and ERC** (KiCad 10.0.8): 0 errors, 0 unconnected, 0 parity issues; 29 DRC and 11 ERC warnings, for
+- [x] **DRC and ERC** (KiCad 10.0.8): 0 errors, 0 unconnected, 0 parity issues. The warnings are for
   library copies and silkscreen.
 - [x] **Case and outline:** no case is made for this shield, and `--format enforce` has nothing to check.
-- [ ] **Footprints:** the pads of every part JLC places agree with JLC's own footprint for it. Open:
-  the lands of J1, J2, J3 and J4 have not been compared with their makers' drawings.
+- [x] **Footprints:** the pads of every part JLC places agree with JLC's own footprint for it.
+  The lands of T1, J3 and J4 agree with their makers' sheets, compared on 2026-12-24. J1 and J2 agree with
+  Samtec's SSQ page in pitch, body and height. That page gives no hole size. The tail is 0.635 mm square in the
+  part's 3D model (`SSQ-115-03-T-S.step` in KiCad-Master-Lib), 0.90 mm across the corners. JLC holds a plated hole
+  to +0.13 / -0.08 mm, so the 1.02 mm hole is at least 0.94 mm. Samtec's TSW page (F-226) recommends 1.02 ± 0.03 mm
+  for a 0.025 in square post, under its -LL option. J3 has the same post and the same hole.
+  J1's and J2's pads are 1.7 mm, a 0.34 mm ring; the first 1.37 mm left 0.175 mm. VIN's pad is 1.52 mm on L1's side,
+  a 0.25 mm ring, and 0.42 mm from L1's pad. For two layers and 1 oz copper
+  JLC recommends 0.25 mm or more and makes no less than 0.18 mm
+  ([PCB capabilities](https://jlcpcb.com/capabilities/pcb-capabilities), read 2026-12-24).
+  J4's drawing numbers the contacts in its front view, 8 to 1 from the left, and not in its PCB layout.
 - [x] **Silkscreen:** the Nano's pin names, J3's labels, J4's pin 1, the jumpers and JP6's sides match the nets.
 - [x] **Open issues:** none.
 - [ ] **Renders:** not signed off yet.
