@@ -83,7 +83,7 @@ normal operation, and driving it high makes the node listen only. J3 carries no 
   cannot slow it. In [`hardware/sim/plug_in.cir`](hardware/sim/plug_in.cir), 28.8 V peaks at 5.7 A on 0.1 m of cable
   and 5.4 A on 1 m (5.9 A with R19 at its -5 %), against Q1's 8 A pulse rating, and U3's input does not overshoot.
   Without R19 it is 31 A and 36 V on 1 m. Do not fit an ordinary 1206 for R19: it takes a peak of about 150 W and
-  1.3 mJ. At 0.19 A it drops 0.9 V and loses 0.17 W.
+  1.3 mJ. At 0.21 A, the most the field supply draws, it drops 1.0 V and loses 0.21 W.
 - **USB and the cable together** are fine only on a Nano with a diode or switch between USB and its 5V pin, as the
   Arduino Nano has. Never do it on Arduino's 3.3 V Nanos (see JP6 below). D4 keeps the Nano's 5V out of the field
   supply, so USB does not power the cable.
