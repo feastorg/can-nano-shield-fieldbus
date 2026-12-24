@@ -7324,7 +7324,7 @@
 		(uuid "9f122e4d-b943-4130-991c-0f24d274b106")
 	)
 	(rectangle
-		(start 231.14 114.3)
+		(start 231.14 108.712)
 		(end 275.59 160.02)
 		(stroke
 			(width 0)
@@ -7407,7 +7407,7 @@
 	)
 	(text "Solder Jumpers"
 		(exclude_from_sim no)
-		(at 253.746 117.856 0)
+		(at 253.746 110.617 0)
 		(effects
 			(font
 				(size 1.778 1.778)
@@ -7439,9 +7439,9 @@
 		)
 		(uuid "781d51f4-b2d0-4734-9bce-4a3ad9e80dd9")
 	)
-	(text "Cut to free the default pins, for use as an\nexternal module instead of a shield."
+	(text "JP3 and JP4 stay open on a Slice: D2 is\nits E-stop, D3 its INT and D4 its SYNC.\nR3: auto-reset lifts RST to 9.7 V\n(calculated); U1 allows VDD + 1 V."
 		(exclude_from_sim no)
-		(at 233.934 156.21 0)
+		(at 233.05 156.3 0)
 		(effects
 			(font
 				(size 1.143 1.143)
@@ -7450,16 +7450,6 @@
 			(justify left)
 		)
 		(uuid "79a1ecc0-946c-4719-8d3e-12d41b9be916")
-	)
-	(text "D3"
-		(exclude_from_sim no)
-		(at 70.104 151.384 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "814f8411-7eb1-4b76-9ba7-e687ff561be3")
 	)
 	(text "Split Termination"
 		(exclude_from_sim no)
@@ -7496,17 +7486,7 @@
 		)
 		(uuid "a243a18a-d56a-4563-a9c6-92917b7b5cf0")
 	)
-	(text "D2"
-		(exclude_from_sim no)
-		(at 70.104 148.844 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "ad921b24-681f-4aed-8492-b47c6b25fb86")
-	)
-	(text "Jumpers can be \nsoldered to connect \nlines if CMC is \nnot populated"
+	(text "JP1, JP2 closed as made.\nT1 is not fitted: with a CAN\nline on 12 V it can take the\npins of U2 past their 58 V."
 		(exclude_from_sim no)
 		(at 162.56 96.012 0)
 		(effects
@@ -8166,16 +8146,6 @@
 			(type default)
 		)
 		(uuid "5b14ad70-fd37-481d-b28a-0eee9368d2b4")
-	)
-	(wire
-		(pts
-			(xy 250.19 148.59) (xy 233.68 148.59)
-		)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(uuid "5c9a3cc2-abad-4fb0-9bb8-1577bfc5144f")
 	)
 	(wire
 		(pts
@@ -9147,7 +9117,7 @@
 		)
 		(uuid "1165da84-4b1f-4623-b0dd-fba9834e6339")
 	)
-	(label "CAN_INT_DEFAULT"
+	(label "D3"
 		(at 233.68 138.43 0)
 		(effects
 			(font
@@ -9177,7 +9147,7 @@
 		)
 		(uuid "298040c7-6a07-47cc-aa17-77496a87d3c6")
 	)
-	(label "CAN_CS_DEFAULT"
+	(label "D3"
 		(at 124.46 144.78 0)
 		(effects
 			(font
@@ -9267,7 +9237,7 @@
 		)
 		(uuid "5ba1da56-7126-4060-8c4b-2a29edd62688")
 	)
-	(label "CAN_INT_DEFAULT"
+	(label "D2"
 		(at 124.46 142.24 0)
 		(effects
 			(font
@@ -9387,7 +9357,7 @@
 		)
 		(uuid "7ace6a7a-c714-4bda-bccb-fafe37272e65")
 	)
-	(label "D7"
+	(label "SYNC"
 		(at 135.89 154.94 0)
 		(effects
 			(font
@@ -9427,7 +9397,7 @@
 		)
 		(uuid "89bd29cf-c8ee-4af0-8766-4241bb05de37")
 	)
-	(label "SYNC"
+	(label "D5"
 		(at 55.88 157.48 180)
 		(effects
 			(font
@@ -9507,7 +9477,7 @@
 		)
 		(uuid "a2bce73e-db6b-4f2c-bf6b-7cdb6e9279d8")
 	)
-	(label "ESTOP"
+	(label "D4"
 		(at 135.89 147.32 0)
 		(effects
 			(font
@@ -9577,7 +9547,7 @@
 		)
 		(uuid "bb29e5b2-5533-44af-bc65-d9cedc34937b")
 	)
-	(label "ESTOP"
+	(label "D4"
 		(at 55.88 154.94 180)
 		(effects
 			(font
@@ -9757,7 +9727,7 @@
 		)
 		(uuid "ea661304-1ac0-42d0-b975-8c73c3dc3e6c")
 	)
-	(label "SYNC"
+	(label "D5"
 		(at 135.89 149.86 0)
 		(effects
 			(font
@@ -9777,7 +9747,7 @@
 		)
 		(uuid "ed84389a-3b24-4b2e-abe1-e68b3597290b")
 	)
-	(label "CAN_CS_DEFAULT"
+	(label "D4"
 		(at 233.68 128.27 0)
 		(effects
 			(font
@@ -9787,7 +9757,7 @@
 		)
 		(uuid "f1a6df73-8061-423c-902a-47a9efcf6d10")
 	)
-	(label "D7"
+	(label "SYNC"
 		(at 55.88 162.56 180)
 		(effects
 			(font
@@ -9827,7 +9797,7 @@
 		)
 		(uuid "fbdea2da-7b05-4436-b47e-7f5c8c7acf77")
 	)
-	(label "CAN_INT_DEFAULT"
+	(label "D2"
 		(at 52.07 149.86 0)
 		(effects
 			(font
@@ -9847,7 +9817,7 @@
 		)
 		(uuid "ffd907a6-be2f-4c48-9c9d-8d5ab618f46d")
 	)
-	(label "CAN_CS_DEFAULT"
+	(label "D3"
 		(at 52.07 152.4 0)
 		(effects
 			(font
@@ -9856,6 +9826,376 @@
 			(justify left bottom)
 		)
 		(uuid "fff0fe5c-f923-445c-97a0-f92bf87a2257")
+	)
+	(symbol
+		(lib_id "Jumper:SolderJumper_2_Bridged")
+		(at 254 119.38 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim yes)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "47ae12b0-fc75-5c15-809f-473381ac7488")
+		(property "Reference" "JP12"
+			(at 254 113.03 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "SolderJumper_2_Bridged"
+			(at 254 115.57 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Jumper:SolderJumper-2_P1.3mm_Bridged_RoundedPad1.0x1.5mm"
+			(at 254 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 254 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Solder Jumper, 2-pole, closed/bridged"
+			(at 254 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "cc6bbf12-0c68-5bcc-8654-783776f34af2")
+		)
+		(pin "1"
+			(uuid "e380eee7-5d38-51d8-97d6-5b2cf485717e")
+		)
+		(instances
+			(project "can-nano-shield-fieldbus"
+				(path "/46c2df7c-9d7b-4675-b12c-495dff149b51"
+					(reference "JP12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 242.57 148.59 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "0619270e-fcb1-5fcb-a84f-0d7d26ce2367")
+		(property "Reference" "R3"
+			(at 239.27 151.09 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1k"
+			(at 245.57 151.09 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+			(at 242.57 150.368 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 242.57 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Limits the current into RESET when the Nano's auto-reset pulls RST above 5 V"
+			(at 242.57 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Uniroyal"
+			(at 242.57 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0805W8F1001T5E"
+			(at 242.57 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "hand"
+			(at 242.57 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "062ca3f6-5503-5c87-be8c-4f71a1b0db47")
+		)
+		(pin "2"
+			(uuid "cc8f9f93-104c-51bd-adb2-58c7b4a749f5")
+		)
+		(instances
+			(project "can-nano-shield-fieldbus"
+				(path "/46c2df7c-9d7b-4675-b12c-495dff149b51"
+					(reference "R3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 233.68 148.59) (xy 238.76 148.59)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "11a818a9-d9ea-5106-b71d-9388cc98bc35")
+	)
+	(wire
+		(pts
+			(xy 246.38 148.59) (xy 250.19 148.59)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e4053ce4-4791-5a97-9578-942449c7a152")
+	)
+	(wire
+		(pts
+			(xy 233.68 119.38) (xy 250.19 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bff6886d-4b07-5381-b11e-0c85775e1c76")
+	)
+	(wire
+		(pts
+			(xy 257.81 119.38) (xy 271.78 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9409ba85-4a87-5e24-8316-1509d09f0f2a")
+	)
+	(label "D10"
+		(at 233.68 119.38 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "302b2c71-be98-5e61-8e18-c98862de0656")
+	)
+	(label "CAN_CS"
+		(at 271.78 119.38 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "4ec4890b-3782-5562-966e-eb3022b30e98")
+	)
+	(symbol
+		(lib_id "Jumper:SolderJumper_2_Open")
+		(at 317.5 196.85 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "dc1ad6b3-a4d7-5208-a2b6-48a25f8a6574")
+		(property "Reference" "JP13"
+			(at 317.5 191.45 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "E-STOP TO D6"
+			(at 317.5 193.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm"
+			(at 317.5 196.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 317.5 196.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Solder Jumper, 2-pole, open"
+			(at 317.5 196.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2f756202-ad78-559c-ae53-c3ac85e5e02a")
+		)
+		(pin "2"
+			(uuid "2756fa65-116b-5be7-839b-a93ef1ba3a25")
+		)
+		(instances
+			(project "can-nano-shield-fieldbus"
+				(path "/46c2df7c-9d7b-4675-b12c-495dff149b51"
+					(reference "JP13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 307.34 196.85) (xy 313.69 196.85)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "055d6d5a-ffcc-54eb-982a-3701d0f0b378")
+	)
+	(wire
+		(pts
+			(xy 321.31 196.85) (xy 327.66 196.85)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "36e6c62e-8611-5b4c-a0fa-92995182137a")
+	)
+	(label "D6"
+		(at 307.34 196.85 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "12c280ed-14c3-58c6-8400-288d18b10b3b")
+	)
+	(label "ESTOP"
+		(at 327.66 196.85 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "857e295e-d113-5247-9f96-d7cebc06346f")
 	)
 	(symbol
 		(lib_id "Interface_CAN_LIN:TJA1051T-3")
@@ -10071,7 +10411,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Jumper:SolderJumper_2_Open")
+		(lib_id "Jumper:SolderJumper_2_Bridged")
 		(at 161.29 86.36 0)
 		(unit 1)
 		(body_style 1)
@@ -10092,7 +10432,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "SolderJumper_2_Open"
+		(property "Value" "SolderJumper_2_Bridged"
 			(at 151.638 84.074 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10103,7 +10443,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm"
+		(property "Footprint" "Jumper:SolderJumper-2_P1.3mm_Bridged_RoundedPad1.0x1.5mm"
 			(at 161.29 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -10125,7 +10465,7 @@
 				)
 			)
 		)
-		(property "Description" "Solder Jumper, 2-pole, open"
+		(property "Description" "Solder Jumper, 2-pole, closed/bridged"
 			(at 161.29 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -11788,7 +12128,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Jumper:SolderJumper_2_Bridged")
+		(lib_id "Jumper:SolderJumper_2_Open")
 		(at 254 138.43 0)
 		(unit 1)
 		(body_style 1)
@@ -11808,7 +12148,7 @@
 				)
 			)
 		)
-		(property "Value" "SolderJumper_2_Bridged"
+		(property "Value" "SolderJumper_2_Open"
 			(at 254 134.62 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11818,7 +12158,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Jumper:SolderJumper-2_P1.3mm_Bridged_RoundedPad1.0x1.5mm"
+		(property "Footprint" "Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm"
 			(at 254 138.43 0)
 			(hide yes)
 			(show_name no)
@@ -11840,7 +12180,7 @@
 				)
 			)
 		)
-		(property "Description" "Solder Jumper, 2-pole, closed/bridged"
+		(property "Description" "Solder Jumper, 2-pole, open"
 			(at 254 138.43 0)
 			(hide yes)
 			(show_name no)
@@ -13095,7 +13435,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Jumper:SolderJumper_2_Bridged")
+		(lib_id "Jumper:SolderJumper_2_Open")
 		(at 254 128.27 0)
 		(unit 1)
 		(body_style 1)
@@ -13106,7 +13446,7 @@
 		(dnp no)
 		(uuid "b9c18776-01eb-461a-9fc3-1d5b56b58729")
 		(property "Reference" "JP3"
-			(at 254 121.92 0)
+			(at 254 122.3 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13115,7 +13455,7 @@
 				)
 			)
 		)
-		(property "Value" "SolderJumper_2_Bridged"
+		(property "Value" "SolderJumper_2_Open"
 			(at 254 124.46 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13125,7 +13465,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Jumper:SolderJumper-2_P1.3mm_Bridged_RoundedPad1.0x1.5mm"
+		(property "Footprint" "Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm"
 			(at 254 128.27 0)
 			(hide yes)
 			(show_name no)
@@ -13147,7 +13487,7 @@
 				)
 			)
 		)
-		(property "Description" "Solder Jumper, 2-pole, closed/bridged"
+		(property "Description" "Solder Jumper, 2-pole, open"
 			(at 254 128.27 0)
 			(hide yes)
 			(show_name no)
@@ -13293,7 +13633,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Jumper:SolderJumper_2_Open")
+		(lib_id "Jumper:SolderJumper_2_Bridged")
 		(at 160.02 48.26 0)
 		(unit 1)
 		(body_style 1)
@@ -13314,7 +13654,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "SolderJumper_2_Open"
+		(property "Value" "SolderJumper_2_Bridged"
 			(at 150.368 45.974 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13325,7 +13665,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm"
+		(property "Footprint" "Jumper:SolderJumper-2_P1.3mm_Bridged_RoundedPad1.0x1.5mm"
 			(at 160.02 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -13347,7 +13687,7 @@
 				)
 			)
 		)
-		(property "Description" "Solder Jumper, 2-pole, open"
+		(property "Description" "Solder Jumper, 2-pole, closed/bridged"
 			(at 160.02 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -14067,10 +14407,10 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "9cd95791-a9f9-56bf-9ba4-43100dfbbe70")
 		(property "Reference" "T1"
 			(at 166.37 58.2 0)
