@@ -75,8 +75,8 @@ normal operation, and driving it high makes the node listen only. J3 carries no 
 - **Protection:** F1 is a resettable fuse, Q1 blocks a reversed supply whose 0 V is separate from the Nano's
   ground, and D2 (SMBJ30A) clamps at 48.4 V. U3 (LMR51606) withstands 70 V.
 - **Q1 and F1 do not help if the supply's 0 V is joined to the Nano's ground,** for example through a laptop on USB.
-  Swapped wires then short the supply through that ground. Fuse the supply at its +, and check the polarity before
-  plugging in USB.
+  Swapped wires then short the supply through that ground. Fuse the supply at its +, at 1.5 A or less (the jack's
+  contact rating), and check the polarity before plugging in USB.
 - **The supply must not deliver more than 10 A into a short.** That is F1's limit (Bourns MF-MSMF030, 30 V, 10 A). For
   a stiffer supply, fit the MF-MSMF030/33X (33 V, 40 A), which drops in.
 - **Plugging in live:** R19 (3.3 Ω, pulse-rated) limits the charging current. Q1's body diode carries it, so its gate
