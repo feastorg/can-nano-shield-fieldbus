@@ -153,6 +153,21 @@ Check these on the first boards:
 The pre-fab checklist and how to order from JLC are in bread-infra's
 [jlc-ordering.md](https://github.com/feastorg/bread-infra/blob/main/docs/jlc-ordering.md#pre-fab-checklist).
 
+State on 2026-12-24, for the board of 4dc584a:
+
+- [x] **Build and order sheet:** the Docs Pipeline on main is green for that commit, and its order sheet says "Ready
+  to order".
+- [ ] **BOM:** `validate_board.py --prefab` passes: 51 fitted parts, each with an MPN and a source, and a placement
+  row for every part JLC places. Open: JLC's stock on the day, and that the eight parts soldered by hand can be bought.
+- [x] **DRC and ERC** (KiCad 10.0.8): 0 errors, 0 unconnected, 0 parity issues; 28 DRC and 9 ERC warnings, for
+  library copies and silkscreen.
+- [x] **Case and outline:** no case is made for this shield, and `--format enforce` has nothing to check.
+- [ ] **Footprints:** the pads of every part JLC places agree with JLC's own footprint for it. Open:
+  the lands of T1, J1, J2, J3 and J4 have not been compared with their makers' drawings.
+- [x] **Silkscreen:** the Nano's pin names, J3's labels, J4's pin 1, the names of the jumpers and JP6's sides match the nets.
+- [x] **Open issues:** none.
+- [ ] **Renders:** not signed off yet.
+
 - [ ] Pre-fab checklist passed on commit <sha>, <YYYY-MM-DD>
 
 ## Development
