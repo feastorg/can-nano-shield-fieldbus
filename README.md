@@ -70,10 +70,11 @@ normal operation, and driving it high makes the node listen only. J3 carries no 
 | Used by the board | about 90 mA with the bus busy | TJA1051 70 mA, MCP2515 10 mA, LEDs |
 | Left for the Nano and its load | about 200 mA up to 40 °C, 160 mA up to 60 °C | |
 | 5V at the Nano | about 5.0 V, 4.7 to 5.5 V | 5.31 V from U3, less D4 |
-| U3's loss at 300 mA from 24 V | about 0.24 W, a 35 °C rise | 87 % (TI Figure 6-9), 147.8 °C/W for the package |
+| U3's loss at 300 mA from 24 V | about 0.24 W, a 35 °C rise | 87 % (TI Figure 6-10), 147.8 °C/W for the package |
+| U3's loss with little load, 20 to 50 mA | about 0.05 W from 12 V, 0.11 W from 24 V | forced PWM: it switches at 1.1 MHz whatever the load (TI Figure 6-10) |
 
 - **Protection:** F1 is a resettable fuse, Q1 blocks a reversed supply whose 0 V is separate from the Nano's
-  ground, and D2 (SMBJ30A) clamps at 48.4 V. U3 (LMR51606) withstands 70 V.
+  ground, and D2 (SMBJ30A) clamps at 48.4 V. U3 (LMR51606YF) withstands 70 V.
 - **Q1 and F1 do not help if the supply's 0 V is joined to the Nano's ground,** for example through a laptop on USB.
   Swapped wires then short the supply through that ground. Fuse the supply at its +, at 1.5 A or less (the jack's
   contact rating), and check the polarity before plugging in USB.
@@ -134,6 +135,10 @@ The schematic is the BOM: each fitted part carries its `MPN` and `LCSC`, a JLC p
 `hand` when it is soldered by hand. `just bom` writes `build/bom.csv`.
 
 - JLC places 43 parts, all on the bottom, so the order is a one-sided assembly.
+- **If U3 (LMR51606YFDBVR) is out of stock:** the LMR54406DBVR (C5219316) fits the same pads with the same resistors,
+  inductor and capacitors. It takes 36 V, 45 V at the absolute maximum, in place of 65 V and 70 V. That is enough for
+  28.8 V. D2 reaches 45 V only at about 9 A, which R19 makes unlikely. It switches off when its input falls to about
+  6.6 V, in place of 6.0 V, and loses less with little load.
 - By hand on the bottom: J3.
 - By hand on the top: T1, R1, C7, C9, J1, J2 and J4. Solder the small parts before J1 and J2.
 - Snap the JLC panel's rails off and sand the edge before soldering the hand parts.

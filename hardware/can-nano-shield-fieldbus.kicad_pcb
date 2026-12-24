@@ -7356,7 +7356,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/ds40740.pdf"
+		(property "Datasheet" "~"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -7384,7 +7384,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Manufacturer" "Diodes"
+		(property "Manufacturer" "Littelfuse"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -7398,7 +7398,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "SMBJ30AQ-13-F"
+		(property "MPN" "SMBJ30A"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -7412,7 +7412,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C1976461"
+		(property "LCSC" "C83851"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -15238,7 +15238,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "LMR51606Y"
+		(property "Value" "LMR51606YF"
 			(at 0 -2.4 270)
 			(layer "B.Fab")
 			(uuid "1c10b8f4-7f37-46d5-969d-ed0e35e69ea4")
@@ -15264,7 +15264,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Synchronous buck, 4 to 65 V, 0.6 A, 1.1 MHz"
+		(property "Description" "Synchronous buck, 4 to 65 V, 0.6 A, 1.1 MHz, forced PWM"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -15305,7 +15305,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "LMR51606YDBVR"
+		(property "MPN" "LMR51606YFDBVR"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -15319,7 +15319,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C33545953"
+		(property "LCSC" "C22439294"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
