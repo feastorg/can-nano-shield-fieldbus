@@ -13,8 +13,7 @@ The Nano plugs into the top, clear of the jack. The version with a 3-pin JST con
 - Known issues: [open issues](https://github.com/feastorg/can-nano-shield-fieldbus/issues).
 
 > **NOT ETHERNET.** Never plug J4 into a network switch, router or PoE port. PoE puts 48 V on these contacts: on the
-> CAN pair it exceeds D1's ±24 V and can destroy D1 and the transceiver, on pin 8 it holds D2 in conduction until F1
-> trips, and with JP10 closed it puts 0.18 W into R12, a 0.1 W part.
+> CAN pair it exceeds D1's ±24 V and can destroy D1 and the transceiver, and with JP10 closed it puts 0.18 W into R12, a 0.1 W part.
 
 > **Set JP6 before you plug in a 3.3 V Nano.** As made, the board drives SO, INT and CS at up to 5 V, which can
 > damage a 3.3 V Nano. Cut JP6's 1-2 side first, then bridge 2-3. Never leave both sides closed: that shorts 5V to
@@ -128,7 +127,7 @@ The schematic is the BOM: each fitted part carries its `MPN` and `LCSC`, a JLC p
 Check these on the first boards:
 
 - The plug-in current through Q1 and the peak at U3's input, from 28.8 V, on the shortest and longest cable in use.
-- 5V at the Nano at no load and at 300 mA, from 10.8 V and 28.8 V, and U3's and F1's temperature after an hour.
+- 5V at the Nano at no load and at 300 mA, from 10.8 V and 28.8 V, and U3's and F1's temperature after an hour. F1's margin is thin: check it at 10.8 V and 60 °C.
 - With USB only: no voltage on pin 8 beyond D4's leakage.
 - A reversed supply: no current.
 - The crystal starting at both logic levels, and the bus at 1 Mbit/s with the transmit LED running.
