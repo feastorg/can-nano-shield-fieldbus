@@ -15710,7 +15710,7 @@
 		(uuid "2e476a14-b42a-54a7-86c3-f1cef70c2fbc")
 	)
 	(symbol
-		(lib_id "Device:Fuse")
+		(lib_id "Device:R")
 		(at 30.48 228.6 90)
 		(unit 1)
 		(body_style 1)
@@ -15719,8 +15719,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "833d7c7d-5eb3-5b11-8ee4-a62be682dc92")
-		(property "Reference" "F1"
+		(uuid "c6263904-3e0e-5ba3-af3d-f067c0a2dcbb")
+		(property "Reference" "R19"
 			(at 30.48 223.6 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15730,7 +15730,7 @@
 				)
 			)
 		)
-		(property "Value" "0.3A 30V PTC"
+		(property "Value" "3.3 HP"
 			(at 30.48 225.9 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15740,8 +15740,140 @@
 				)
 			)
 		)
-		(property "Footprint" "Fuse:Fuse_1812_4532Metric"
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
 			(at 30.48 228.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.vishay.com/docs/20043/crcwhpe3.pdf"
+			(at 30.48 228.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Limits the plug-in current; pulse-rated"
+			(at 30.48 228.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Vishay"
+			(at 30.48 228.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CRCW12063R30FKEAHP"
+			(at 30.48 228.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "hand"
+			(at 30.48 228.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "be030b12-b526-5bec-bc44-b56c2353081f")
+		)
+		(pin "2"
+			(uuid "d74edaaa-9c9e-5e18-9d98-c9ce7d2890bf")
+		)
+		(instances
+			(project "can-nano-shield-fieldbus"
+				(path "/46c2df7c-9d7b-4675-b12c-495dff149b51"
+					(reference "R19")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 34.29 228.6) (xy 41.91 228.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "97386757-eb1e-56ee-b1bc-df8cd37b1509")
+	)
+	(label "V_LIM"
+		(at 35.56 228.6 0)
+		(effects
+			(font
+				(size 1.2446 1.2446)
+			)
+			(justify left bottom)
+		)
+		(uuid "ddf78675-90cd-5f16-ba94-002e434460b1")
+	)
+	(symbol
+		(lib_id "Device:Fuse")
+		(at 45.72 228.6 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "833d7c7d-5eb3-5b11-8ee4-a62be682dc92")
+		(property "Reference" "F1"
+			(at 45.72 223.6 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "0.3A 30V"
+			(at 45.72 225.9 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Fuse:Fuse_1812_4532Metric"
+			(at 45.72 228.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15752,7 +15884,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 30.48 228.6 0)
+			(at 45.72 228.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15763,7 +15895,7 @@
 			)
 		)
 		(property "Description" "Resettable fuse"
-			(at 30.48 228.6 0)
+			(at 45.72 228.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15774,7 +15906,7 @@
 			)
 		)
 		(property "Manufacturer" "Bourns"
-			(at 30.48 228.6 0)
+			(at 45.72 228.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15785,7 +15917,7 @@
 			)
 		)
 		(property "MPN" "MF-MSMF030-2"
-			(at 30.48 228.6 0)
+			(at 45.72 228.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15796,7 +15928,7 @@
 			)
 		)
 		(property "LCSC" "C12604"
-			(at 30.48 228.6 0)
+			(at 45.72 228.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15823,27 +15955,27 @@
 	)
 	(wire
 		(pts
-			(xy 34.29 228.6) (xy 45.72 228.6)
+			(xy 49.53 228.6) (xy 53.34 228.6)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "f5c1a6d9-2ba4-5fbc-ad18-ea2b821e5875")
+		(uuid "4441c0e1-4551-542a-8853-19443c3ed620")
 	)
 	(label "V_FUSED"
-		(at 36 228.6 0)
+		(at 50.8 228.6 90)
 		(effects
 			(font
 				(size 1.2446 1.2446)
 			)
 			(justify left bottom)
 		)
-		(uuid "f32757b6-b7c9-5bbf-99c9-a45e44e0f078")
+		(uuid "ad7b469e-463d-543c-8a9d-7c775a44d1da")
 	)
 	(symbol
 		(lib_id "Transistor_FET:TP0610T")
-		(at 50.8 231.14 90)
+		(at 58.42 231.14 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -15853,7 +15985,7 @@
 		(dnp no)
 		(uuid "04c05b46-6433-5e30-818e-39329cbbe8da")
 		(property "Reference" "Q1"
-			(at 50.8 222 90)
+			(at 60.5 222 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15863,7 +15995,7 @@
 			)
 		)
 		(property "Value" "SI2309CDS"
-			(at 50.8 224.4 90)
+			(at 60.5 224.4 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15873,7 +16005,7 @@
 			)
 		)
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
-			(at 50.8 231.14 0)
+			(at 58.42 231.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15884,7 +16016,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.vishay.com/docs/68980/si2309cd.pdf"
-			(at 50.8 231.14 0)
+			(at 58.42 231.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15895,7 +16027,7 @@
 			)
 		)
 		(property "Description" "P-channel FET, 60 V: reverse polarity"
-			(at 50.8 231.14 0)
+			(at 58.42 231.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15906,7 +16038,7 @@
 			)
 		)
 		(property "Manufacturer" "Vishay"
-			(at 50.8 231.14 0)
+			(at 58.42 231.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15917,7 +16049,7 @@
 			)
 		)
 		(property "MPN" "SI2309CDS-T1-GE3"
-			(at 50.8 231.14 0)
+			(at 58.42 231.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15928,7 +16060,7 @@
 			)
 		)
 		(property "LCSC" "C10493"
-			(at 50.8 231.14 0)
+			(at 58.42 231.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15958,33 +16090,33 @@
 	)
 	(wire
 		(pts
-			(xy 55.88 228.6) (xy 63.5 228.6)
+			(xy 63.5 228.6) (xy 68.58 228.6)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "0749321e-9450-5c68-b247-7667a4b085d8")
+		(uuid "88f8f2cf-2101-50bb-a72a-66e0d989600d")
 	)
 	(wire
 		(pts
-			(xy 63.5 228.6) (xy 71.12 228.6)
+			(xy 68.58 228.6) (xy 74.93 228.6)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "e2a7cfbf-29bb-5a23-af19-4eb46c1b661d")
+		(uuid "6a824d5a-54a8-5423-a52d-b1e608527cd5")
 	)
 	(wire
 		(pts
-			(xy 71.12 228.6) (xy 81.28 228.6)
+			(xy 74.93 228.6) (xy 81.28 228.6)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "4994e824-b8cc-5ae6-978d-463dab5992fc")
+		(uuid "518f504c-c7f9-55cb-bb77-e03ed23024d4")
 	)
 	(wire
 		(pts
@@ -16048,7 +16180,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 71.12 228.6 0)
+		(at 74.93 228.6 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -16058,7 +16190,7 @@
 		(dnp no)
 		(uuid "41ed05b5-2a76-5e6f-b12b-6af0e8614af4")
 		(property "Reference" "#FLG021"
-			(at 71.12 228.6 0)
+			(at 74.93 228.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16069,7 +16201,7 @@
 			)
 		)
 		(property "Value" "VP"
-			(at 71.12 223.6 0)
+			(at 74.93 223.6 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16079,7 +16211,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 71.12 228.6 0)
+			(at 74.93 228.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16090,7 +16222,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 71.12 228.6 0)
+			(at 74.93 228.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16101,7 +16233,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 71.12 228.6 0)
+			(at 74.93 228.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16125,7 +16257,7 @@
 	)
 	(symbol
 		(lib_id "Device:D_Zener")
-		(at 63.5 232.41 270)
+		(at 68.58 232.41 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -16135,7 +16267,7 @@
 		(dnp no)
 		(uuid "d6e639ba-7407-568b-b943-b7826cfbff41")
 		(property "Reference" "D3"
-			(at 65.5 231.11 90)
+			(at 70.58 231.11 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16146,7 +16278,7 @@
 			)
 		)
 		(property "Value" "18V"
-			(at 65.5 233.71 90)
+			(at 70.58 233.71 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16157,7 +16289,7 @@
 			)
 		)
 		(property "Footprint" "Diode_SMD:D_SOD-323"
-			(at 63.5 232.41 0)
+			(at 68.58 232.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16167,8 +16299,8 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
-			(at 63.5 232.41 0)
+		(property "Datasheet" "https://www.onsemi.com/pdf/datasheet/mm3z2v4t1-d.pdf"
+			(at 68.58 232.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16179,7 +16311,7 @@
 			)
 		)
 		(property "Description" "Holds the gate within 20 V"
-			(at 63.5 232.41 0)
+			(at 68.58 232.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16190,7 +16322,7 @@
 			)
 		)
 		(property "Manufacturer" "onsemi"
-			(at 63.5 232.41 0)
+			(at 68.58 232.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16201,7 +16333,7 @@
 			)
 		)
 		(property "MPN" "MM3Z18VT1G"
-			(at 63.5 232.41 0)
+			(at 68.58 232.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16212,7 +16344,7 @@
 			)
 		)
 		(property "LCSC" "C82043"
-			(at 63.5 232.41 0)
+			(at 68.58 232.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16239,17 +16371,17 @@
 	)
 	(wire
 		(pts
-			(xy 50.8 236.22) (xy 63.5 236.22)
+			(xy 58.42 236.22) (xy 68.58 236.22)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "1bae7350-e27c-52f7-8551-64dd30629be2")
+		(uuid "66a58c6c-c71d-50d6-8c4b-38c4af6be1ca")
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 50.8 240.03 0)
+		(at 58.42 240.03 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -16259,7 +16391,7 @@
 		(dnp no)
 		(uuid "3e689e33-ea50-5181-867d-b976dcb57f7c")
 		(property "Reference" "R7"
-			(at 52.8 238.73 0)
+			(at 60.42 238.73 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16270,7 +16402,7 @@
 			)
 		)
 		(property "Value" "100k"
-			(at 52.8 241.33 0)
+			(at 60.42 241.33 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16281,7 +16413,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 50.8 240.03 0)
+			(at 58.42 240.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16292,7 +16424,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 50.8 240.03 0)
+			(at 58.42 240.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16303,7 +16435,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 50.8 240.03 0)
+			(at 58.42 240.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16314,7 +16446,7 @@
 			)
 		)
 		(property "Manufacturer" "Uniroyal"
-			(at 50.8 240.03 0)
+			(at 58.42 240.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16325,7 +16457,7 @@
 			)
 		)
 		(property "MPN" "0603WAF1003T5E"
-			(at 50.8 240.03 0)
+			(at 58.42 240.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16336,7 +16468,7 @@
 			)
 		)
 		(property "LCSC" "C25803"
-			(at 50.8 240.03 0)
+			(at 58.42 240.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16363,7 +16495,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 50.8 243.84 0)
+		(at 58.42 243.84 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -16373,7 +16505,7 @@
 		(dnp no)
 		(uuid "32496814-7c4d-5ab4-b769-a0a173a17b74")
 		(property "Reference" "#PWR061"
-			(at 50.8 243.84 0)
+			(at 58.42 243.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16384,7 +16516,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 50.8 248.92 0)
+			(at 58.42 248.92 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16394,7 +16526,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 50.8 243.84 0)
+			(at 58.42 243.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16405,7 +16537,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 50.8 243.84 0)
+			(at 58.42 243.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16416,7 +16548,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 50.8 243.84 0)
+			(at 58.42 243.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18618,15 +18750,15 @@
 		)
 		(uuid "59b8efb9-a4a3-58ef-b961-1e5b5c62fc71")
 	)
-	(text "Live plug-in of 28.8 V peaks at 36.5 V (sim/plug_in.cir); F1 and Q1 damp it.\nD2 clamps at 48.4 V. U3 withstands 70 V.\nV5B = 0.8 V x (1 + 22k/3.9k) = 5.31 V, about 5.0 V after D4.\nEN: on at 7.4 V, off at 6.0 V. D4 is the only path between V5B and 5V."
+	(text "R19 keeps a live plug-in of 28.8 V under the 8 A pulse rating of Q1 and stops the ringing (sim/plug_in.cir).\nD2 clamps at 48.4 V. U3 withstands 70 V.\nV5B = 0.8 V x (1 + 22k/3.9k) = 5.31 V, about 5.0 V after D4.\nEN: on at 7.4 V, off at 6.0 V. D4 is the only path between V5B and 5V."
 		(exclude_from_sim no)
-		(at 60 262 0)
+		(at 95 262 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 		)
-		(uuid "31bcef8c-7768-5add-820e-afa237486f15")
+		(uuid "92b17320-5ddf-582d-ba6f-f5d24960dc57")
 	)
 	(symbol
 		(lib_id "Connector:8P8C_LED_Shielded")
@@ -19714,7 +19846,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.onsemi.com/pdf/datasheet/bat54slt1-d.pdf"
 			(at 332.74 134.62 0)
 			(hide yes)
 			(show_name no)
@@ -19736,7 +19868,7 @@
 				)
 			)
 		)
-		(property "MPN" "BAT54S"
+		(property "Manufacturer" "onsemi"
 			(at 332.74 134.62 0)
 			(hide yes)
 			(show_name no)
@@ -19747,7 +19879,18 @@
 				)
 			)
 		)
-		(property "LCSC" "C7420333"
+		(property "MPN" "BAT54SLT1G"
+			(at 332.74 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C19726"
 			(at 332.74 134.62 0)
 			(hide yes)
 			(show_name no)
@@ -20067,7 +20210,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.onsemi.com/pdf/datasheet/bat54slt1-d.pdf"
 			(at 332.74 157.48 0)
 			(hide yes)
 			(show_name no)
@@ -20089,7 +20232,7 @@
 				)
 			)
 		)
-		(property "MPN" "BAT54S"
+		(property "Manufacturer" "onsemi"
 			(at 332.74 157.48 0)
 			(hide yes)
 			(show_name no)
@@ -20100,7 +20243,18 @@
 				)
 			)
 		)
-		(property "LCSC" "C7420333"
+		(property "MPN" "BAT54SLT1G"
+			(at 332.74 157.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C19726"
 			(at 332.74 157.48 0)
 			(hide yes)
 			(show_name no)

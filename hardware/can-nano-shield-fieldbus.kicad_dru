@@ -3,5 +3,10 @@
 # J4's contact pads are 1.5 mm wide on a 1.02 mm staggered pitch, so 0.54 mm is left between two of one row. The
 # track to pin 5 passes there at 0.17 mm from each.
 (rule "Between the RJ45 jack's contacts"
-	(condition "A.memberOfFootprint('J4') || B.memberOfFootprint('J4')")
+	(condition "A.Type == 'Track' && A.NetName == '/JACK5' && B.memberOfFootprint('J4')")
 	(constraint clearance (min 0.15mm)))
+
+# Pin 8 carries up to 28.8 V and is soldered by hand: hold the ground pour back from it and its track.
+(rule "Field supply input to the ground pour"
+	(condition "A.NetName == '/CAN_V+' && B.Type == 'Zone'")
+	(constraint clearance (min 0.6mm)))
