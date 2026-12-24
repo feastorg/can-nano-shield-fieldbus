@@ -12,6 +12,10 @@ The Nano plugs into the top, clear of the jack. The version with a 3-pin JST con
 - Revision: r2, not yet ordered, built or tested. No figure here is a measurement.
 - Known issues: [open issues](https://github.com/feastorg/can-nano-shield-fieldbus/issues).
 
+> **NOT ETHERNET.** Never plug J4 into a network switch, router or PoE port. PoE puts 48 V on these contacts: on the
+> CAN pair it exceeds D1's ±24 V and can destroy D1 and the transceiver, on pin 8 it holds D2 in conduction until F1
+> trips, and with JP10 closed it puts 0.18 W into R12, a 0.1 W part.
+
 > **Set JP6 before you plug in a 3.3 V Nano.** As made, the board drives SO, INT and CS at up to 5 V, which can
 > damage a 3.3 V Nano. Cut JP6's 1-2 side first, then bridge 2-3. Never leave both sides closed: that shorts 5V to
 > 3V3. Do not use a 5 V Nano with JP6 at 3V3: its outputs exceed the MCP2515's limit of VDD + 1.0 V.
@@ -39,8 +43,8 @@ Nano pins used:
 | --- | --- | --- |
 | D2 | MCP2515 INT, active low | cut JP4 |
 | D3 | MCP2515 CS, 10k pull-up | cut JP3 |
-| D4 | E-stop input, 100k to GND | leave JP10 open; the 100k stays |
-| D5 | SYNC | leave JP9 open |
+| D4 | E-stop input | not a free fast pin: R13 (100k), C18 (100 nF) and D5's clamp stay on it with JP10 open |
+| D5 | SYNC | leave JP9 open; D6's clamp stays on it |
 | D11, D12, D13 | SPI: MOSI, MISO, SCK | shared bus |
 | RST | MCP2515 RESET | cut JP5; R17 (10k) holds RESET high |
 
@@ -50,8 +54,12 @@ included.
 Breakout, J3: 1 INT, 2 CS, 3 RST, 4 SLT. SLT is the transceiver's silent mode: R2 holds it low for
 normal operation, and driving it high makes the node listen only. J3 carries no power.
 
-- **E-stop** reads low when the line is low, open or unplugged, and high when another node drives it. The input has
-  10k in series, clamps to GND and to the logic supply, and a 1 ms filter.
+- **E-stop** reads low when the line is low, open or unplugged, and high when another node drives it.
+  - Set D4 to `INPUT`, never `INPUT_PULLUP`: the Nano's 20 to 50 kΩ pull-up beats R13's 100k, so an open line would
+    read as run.
+  - It is a signal, not a safety-rated stop. A short from pin 5 to CAN_V+ also reads as run.
+  - The driver must be low impedance: each node loads the line with 110 kΩ to GND.
+  - The input has 10k in series, clamps to GND and to the logic supply, and a 1 ms filter.
 - **SYNC** has the same 10k and clamps, without the filter. It can also drive the line, slowly.
 
 ## Field supply
@@ -59,17 +67,20 @@ normal operation, and driving it high makes the node listen only. J3 carries no 
 | Item | Value | Basis |
 | --- | --- | --- |
 | Input, pin 8 to pins 3 and 7 | 12 V ± 10 % or 24 V ± 20 % (10.8 to 28.8 V) | F1 is a 30 V part, and D2 stands off 30 V |
-| Output on 5V | 300 mA in all, up to 60 °C | F1 holds 0.20 A at 60 °C; 300 mA takes 0.16 A at 10.8 V |
+| Output on 5V | 300 mA in all, up to 60 °C | F1 holds 0.20 A at 60 °C; 300 mA takes 0.19 A at 10.8 V |
 | Used by the board | about 90 mA with the bus busy | TJA1051 70 mA, MCP2515 10 mA, LEDs |
 | Left for the Nano and its load | about 200 mA | |
 | 5V at the Nano | about 5.0 V, 4.7 to 5.5 V | 5.31 V from U3, less D4 |
-| U3's loss at 300 mA from 24 V | about 0.24 W, a 23 °C rise | 87 % (TI Figure 6-9), 95 °C/W on two layers |
+| U3's loss at 300 mA from 24 V | about 0.24 W, a 35 °C rise | 87 % (TI Figure 6-9), 147.8 °C/W for the package |
 
 - **Protection:** F1 is a resettable fuse, Q1 blocks a reversed supply, and D2 (SMBJ30A) clamps at 48.4 V. U3
   (LMR51606) withstands 70 V.
-- **The supply must not deliver more than 10 A into a short.** That is F1's limit (Bourns MF-MSMF030, 30 V, 10 A).
-- **Plugging in live:** a long cable and ceramic capacitors ring. In [`hardware/sim/plug_in.cir`](hardware/sim/plug_in.cir),
-  U3's input peaks at 36.5 V from 28.8 V with 1, 3 or 10 m of cable, and at 46 V with F1 and Q1 taken as a dead short.
+- **The supply must not deliver more than 10 A into a short.** That is F1's limit (Bourns MF-MSMF030, 30 V, 10 A). For
+  a stiffer supply, fit the MF-MSMF030/33X (33 V, 40 A), which drops in.
+- **Plugging in live:** R19 (3.3 Ω, pulse-rated) limits the charging current. Q1's body diode carries it, so its gate
+  cannot slow it. In [`hardware/sim/plug_in.cir`](hardware/sim/plug_in.cir), 28.8 V peaks at 7.8 A on 0.1 m of cable
+  and 7.2 A on 1 m, against Q1's 8 A pulse rating, and U3's input does not overshoot. Without R19 it is 31 A and 36 V
+  on 1 m. Do not fit an ordinary 1206 for R19: it takes about 190 W for 6 µs.
 - **USB and the cable together** are fine. D4 keeps the Nano's 5V out of the field supply, so USB does not power the
   cable. The Nano itself must have a diode or switch between USB and its 5V pin, as the Arduino Nano does.
 - The bus and the supply are not isolated from the Nano.
@@ -81,7 +92,7 @@ All are solder jumpers.
 - **Logic level, JP6.** As made, pads 1-2 are joined ("5V"): for a 5 V Nano. For a 3.3 V Nano, cut 1-2 first, then
   bridge 2-3 ("3V3"). It then takes up to about 15 mA from the Nano's 3V3 pin.
 - **Termination, JP7 and JP8.** As made, both are closed and the board terminates the bus: 2 × 62 Ω with
-  4.7 nF to GND at the middle, the split termination of NXP's AH1014 (62 Ω on pages 74-75 and in §8.5). Keep
+  4.7 nF to GND at the middle, the split termination of NXP's AH1014 (62 Ω on page 75 and in §8.5). Keep
   them closed on the two boards at the ends of the bus, and cut both on every board between.
 - **Shield, JP11.** Closed as made. Cut it if the shield is grounded elsewhere.
 - **Choke bypass, JP1 and JP2.** Open. Bridge both only if T1 is not fitted.
@@ -108,9 +119,19 @@ The schematic is the BOM: each fitted part carries its `MPN` and `LCSC`, a JLC p
 `hand` when it is soldered by hand. `just bom` writes `build/bom.csv`.
 
 - JLC places 42 parts, all on the bottom, so the order is a one-sided assembly.
-- By hand on the bottom: J3.
+- By hand on the bottom: R19 and J3.
 - By hand on the top: T1, R1, C7, C9, J1, J2 and J4. Solder the small parts before J1 and J2.
 - Snap the JLC panel's rails off and sand the edge before soldering the hand parts.
+
+## Bench bring-up
+
+Check these on the first boards:
+
+- The plug-in current through Q1 and the peak at U3's input, from 28.8 V, on the shortest and longest cable in use.
+- 5V at the Nano at no load and at 300 mA, from 10.8 V and 28.8 V, and U3's and F1's temperature after an hour.
+- With USB only: no voltage on pin 8 beyond D4's leakage.
+- A reversed supply: no current.
+- The crystal starting at both logic levels, and the bus at 1 Mbit/s with the transmit LED running.
 
 ## Before ordering
 
