@@ -1,9 +1,13 @@
-* Live plug-in of the field supply: peak voltage at U3's input (node vp)
-* Run: ngspice -b plug_in.cir
-* Cable: 1 uH and 0.1 ohm per metre of loop. F1 at its lowest resistance (0.30 ohm, MF-MSMF030). R19 3.3 ohm. Q1's
+* Live plug-in of the field supply: Q1's current, the peak voltage at U3's input (node vp) and R19's pulse
+* Run: ngspice -b plug_in.cir   It prints PASS or FAIL for each limit and exits 1 if any fails.
+* Cable: 1 uH and 0.1 ohm per metre of loop. F1 at its lowest resistance (0.30 ohm, MF-MSMF030). R19 4.7 ohm. Q1's
 * body diode carries the charge (its gate cannot slow that): 0.03 ohm here, which is the worst case for the current.
-* CIN: C11 to C13 at their full 3 uF. i(L1) is Q1's current: keep it under its 8 A pulse rating (Si2309CDS, 10 us).
-.param VS=28.8 LEN=1 RLIM=3.3
+* CIN: C11 to C13 at their full 3 uF. i(L1) is Q1's current.
+* Limits:
+*   6.4 A    80 % of Q1's pulse rating of 8 A (Si2309CDS, 10 us). R19 at 3.3 ohm reaches 7.8 A and fails.
+*   65 V     U3's highest input (LMR51606, recommended operating conditions; 70 V absolute maximum)
+*   3 mJ     R19: about 300 W for 10 us, read from the single-pulse curve of its data sheet (Vishay 20043, CRCW1206-HP)
+.param VS=28.8 LEN=1 RLIM=4.7
 V1 s 0 PWL(0 0 10u 0 10.05u {VS})
 L1 s a {LEN*1u}
 R1 a b {LEN*0.1}
@@ -15,20 +19,52 @@ D2 0 vp TVS
 .model TVS D(BV=33.3 IBV=1m RS=1.2 IS=1n)
 R3 vp 0 100
 .control
-foreach len 0.1 1 3 10
-  alterparam LEN=$len
-  reset
-  tran 10n 200u
-  echo cable $len m
-  meas tran ipeak MAX i(L1)
-  meas tran vpeak MAX v(vp)
+set fails = 0
+* 4.465 ohm is R19 at -5 %, its tolerance
+foreach rlim 4.7 4.465
+  foreach len 0.1 0.3 1 3 10
+    alterparam RLIM=$rlim
+    alterparam LEN=$len
+    reset
+    tran 10n 200u
+    echo R19 $rlim ohm, cable $len m
+    let p19 = i(L1) * (v(c) - v(d))
+    meas tran ipeak MAX i(L1)
+    meas tran vpeak MAX v(vp)
+    meas tran ppeak MAX p19
+    meas tran e19 INTEG p19 from=0 to=200u
+    if ipeak < 6.4
+      echo PASS Q1 current
+    else
+      echo FAIL Q1 current above 6.4 A
+      set fails = 1
+    end
+    if vpeak < 65
+      echo PASS U3 input
+    else
+      echo FAIL U3 input above 65 V
+      set fails = 1
+    end
+    if e19 < 3m
+      echo PASS R19 energy
+    else
+      echo FAIL R19 energy above 3 mJ
+      set fails = 1
+    end
+  end
 end
 alterparam LEN=1
 alterparam RLIM=0.001
 reset
 tran 10n 200u
-echo 1 m, without R19
+echo 1 m, without R19, for comparison only
 meas tran ipeak MAX i(L1)
 meas tran vpeak MAX v(vp)
+if $fails > 0
+  echo RESULT: FAIL
+  quit 1
+end
+echo RESULT: PASS
+quit 0
 .endc
 .end

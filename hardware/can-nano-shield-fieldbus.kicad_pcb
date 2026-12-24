@@ -8529,7 +8529,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "3.3 HP"
+		(property "Value" "4.7 HP"
 			(at 0 -1.83 180)
 			(layer "B.Fab")
 			(uuid "f37bbfe8-0cd2-4211-8f8f-e89b04f5cdee")
@@ -8596,7 +8596,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "CRCW12063R30FKEAHP"
+		(property "MPN" "CRCW12064R70JNEAHP"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -8610,7 +8610,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C2078454"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -13809,9 +13809,8 @@
 		(descr "SMD Solder Jumper, 1x1.5mm, rounded Pads, 0.3mm gap, bridged with 1 copper strip")
 		(tags "net tie solder jumper bridged")
 		(property "Reference" "JP7"
-			(at 1.92 0 0)
+			(at -2.73 -1 90)
 			(layer "B.SilkS")
-			(hide yes)
 			(uuid "9a07a956-1728-5762-b2b2-b344b9c59e45")
 			(effects
 				(font
@@ -14944,9 +14943,8 @@
 		(descr "SMD Solder Jumper, 1x1.5mm, rounded Pads, 0.3mm gap, bridged with 1 copper strip")
 		(tags "net tie solder jumper bridged")
 		(property "Reference" "JP8"
-			(at -1.86 0 0)
+			(at 2.73 -1 90)
 			(layer "B.SilkS")
-			(hide yes)
 			(uuid "57e2c7bd-a9ce-5572-ad03-6f6008fa98ed")
 			(effects
 				(font
@@ -18902,6 +18900,18 @@
 		(effects
 			(font
 				(size 0.8 0.7)
+				(thickness 0.12)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "TERM"
+		(at 149.4 92.3 0)
+		(layer "B.SilkS")
+		(uuid "8c505e55-ecce-53f0-9501-f443f8ecbff3")
+		(effects
+			(font
+				(size 0.8 0.65)
 				(thickness 0.12)
 			)
 			(justify mirror)
