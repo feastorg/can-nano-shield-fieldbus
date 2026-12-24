@@ -126,4 +126,4 @@ firmware: null
 # ── Metadata ──────────────────────────────────────────────────────────────────
 metadata:
   tags: ["can", "mcp2515", "tja1051", "fieldbus", "shield", "nano", "pol"]
-  updated: "2026-12-23"
+  updated: "2026-12-24"

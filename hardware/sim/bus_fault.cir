@@ -1,0 +1,56 @@
+* CAN_L shorted to a supply while U2 sends 500 kbit/s: the voltage at U2's bus pins
+* run: ngspice -b bus_fault.cir. TJA1051 absolute maximum: 58 V to GND.
+* No core loss and no clamp inside U2, so read a result over 58 V as "too high", not as exact.
+.param VS=24 LW=51u RW=0.59
+Vs vs 0 {VS}
+Rshort vs cl 0.2
+* the far end of the bus, and this board's JP7, Rt1, Rt2, JP8, C3, C4, C5
+Rfar ch cl 124
+Rt1 ch m 62
+Rt2 m cl 62
+C3 m 0 4.7n
+C4 ch 0 100p
+C5 cl 0 100p
+* D1, ESD2CAN24-Q1
+D1a 0 cl TVS
+D1b 0 ch TVS
+.model TVS D(BV=30 IBV=10m RS=0.5 IS=1n)
+* T1, 1812CAN-513: 51 uH, 0.59 ohm; or JP1 and JP2 closed: 15 nH, 10 mohm of track
+L1 ch n1 {LW}
+R1 n1 tch {RW}
+L2 cl n2 {LW}
+R2 n2 tcl {RW}
+K1 L1 L2 0.998
+* U2: inputs, pin capacitance, and drivers with 30 ns edges
+Vcm cm 0 2.5
+Rih tch cm 15k
+Ril tcl cm 15k
+Ch tch 0 28p
+Cl tcl 0 28p
+Cd tch tcl 10p
+Vg g 0 PULSE(0 1 5u 30n 30n 1u 2u)
+Bl tcl 0 I=V(g)*0.07*tanh(V(tcl)/1.0)*(V(tcl)>0)
+Vcc vcc 0 5
+Bh vcc tch I=V(g)*0.05*tanh((V(vcc)-V(tch))/1.0)*(V(vcc)>V(tch))
+.control
+foreach l 51u 15n
+ if $l = 51u
+  echo ==== T1 fitted
+  alterparam RW=0.59
+ else
+  echo ==== T1 left off, JP1 and JP2 closed
+  alterparam RW=0.01
+ end
+ alterparam LW=$l
+ foreach vs 5 12 24
+  alterparam VS=$vs
+  reset
+  tran 1n 40u
+  echo CAN_L on $vs V:
+  meas tran canl_max MAX v(tcl) from=6u to=40u
+  meas tran canh_max MAX v(tch) from=6u to=40u
+ end
+end
+quit 0
+.endc
+.end

@@ -1,0 +1,28 @@
+* A Nano's auto-reset releasing: DTR through 100n into RST, 1k pull-up, U1's RESET pin clamping to VDD
+* run: ngspice -b reset.cir. MCP2515 limit: VDD + 1.0 V (DS20001801K, 13.1).
+* 100n and 1k are nano-328p's; the 30 ohm buffer and the clamp diode are assumed.
+.param RS=1k
+Vdd vdd 0 5
+Vb b 0 PULSE(5 0 10u 20n 20n 2m 10m)
+Rb b b1 30
+C9 b1 rst 100n
+Rn rst vdd 1k
+R3 rst pin {RS}
+Cp pin 0 10p
+Dp pin x DC
+Vi x vdd 0
+.model DC D(IS=1e-14)
+.control
+foreach r 0.1 1k
+ alterparam RS=$r
+ reset
+ tran 100n 2.1m
+ echo ==== R3 = $r ohm
+ meas tran rst_max MAX v(rst)
+ meas tran pin_max MAX v(pin)
+ meas tran pin_min MIN v(pin)
+ meas tran clamp_current MAX i(Vi)
+end
+quit 0
+.endc
+.end
