@@ -15730,7 +15730,7 @@
 				)
 			)
 		)
-		(property "Value" "3.3 HP"
+		(property "Value" "4.7 HP"
 			(at 30.48 225.9 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15784,7 +15784,7 @@
 				)
 			)
 		)
-		(property "MPN" "CRCW12063R30FKEAHP"
+		(property "MPN" "CRCW12064R70JNEAHP"
 			(at 30.48 228.6 0)
 			(hide yes)
 			(show_name no)
@@ -15795,7 +15795,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C2078454"
 			(at 30.48 228.6 0)
 			(hide yes)
 			(show_name no)

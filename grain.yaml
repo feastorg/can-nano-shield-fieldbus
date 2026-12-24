@@ -105,6 +105,8 @@ hardware:
       reason: *bottom
     - item: "jlc_side:R18"
       reason: *bottom
+    - item: "jlc_side:R19"
+      reason: *bottom
     - item: "jlc_side:Rt1"
       reason: *bottom
     - item: "jlc_side:Rt2"

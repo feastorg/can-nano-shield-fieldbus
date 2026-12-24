@@ -8529,7 +8529,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "3.3 HP"
+		(property "Value" "4.7 HP"
 			(at 0 -1.83 180)
 			(layer "B.Fab")
 			(uuid "f37bbfe8-0cd2-4211-8f8f-e89b04f5cdee")
@@ -8596,7 +8596,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "CRCW12063R30FKEAHP"
+		(property "MPN" "CRCW12064R70JNEAHP"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -8610,7 +8610,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C2078454"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
