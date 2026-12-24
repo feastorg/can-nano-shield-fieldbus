@@ -52,7 +52,7 @@ Nano pins used:
 | RST | MCP2515 RESET | cut JP5; R17 (10k) holds RESET high |
 | D3 | nothing as made; MCP2515 INT with JP4 closed | leave JP4 open |
 | D4 | nothing as made; MCP2515 CS with JP3 closed | leave JP3 open |
-| D7 | the cable's SYNC, through 10k, with JP9 closed | leave JP9 open; the clamp diode D6 stays on it |
+| D7 | the cable's SYNC, through 10k, with JP9 closed | leave JP9 open; diode D6, a clamp, stays on it |
 | D6 | nothing as made; the cable's E-stop, an input, with JP13 and JP10 closed | leave JP13 open |
 
 R3 (1 kΩ) is in series with RST: when a Nano's auto-reset releases, RST goes to about 9.7 V, and the MCP2515 allows
@@ -65,8 +65,8 @@ Breakout, J3: 1 INT, 2 CS, 3 RST, 4 SLT. SLT is the transceiver's silent mode: R
 normal operation, and driving it high makes the node listen only. J3 carries no power.
 
 - **E-stop** reads low when the line is low, open or unplugged, and high when another node drives it.
-  - Close both JP10 (pin 5) and JP13 (D6).
-  - Set D6 to `INPUT`, never `INPUT_PULLUP`: the Nano's 20 to 50 kΩ pull-up beats R13's 100k, so an open line would
+  - Close both JP10 (pin 5) and JP13 (Nano D6).
+  - Set Nano D6 to `INPUT`, never `INPUT_PULLUP`: the Nano's 20 to 50 kΩ pull-up beats R13's 100k, so an open line would
     read as run.
   - It is a signal, not a safety-rated stop. A short from pin 5 to CAN_V+ also reads as run.
   - The driver must be low impedance: each node loads the line with 110 kΩ to GND.
@@ -79,7 +79,13 @@ normal operation, and driving it high makes the node listen only. J3 carries no 
   [arduino-mcp2515](https://github.com/autowp/arduino-mcp2515) and
   [MCP_CAN_lib](https://github.com/coryjfowler/MCP_CAN_lib) use.
 - Poll for messages: INT is not connected as made. `mcp2515.readMessage()` polls by itself. In MCP_CAN_lib, use
-  `CAN0.checkReceive()` in place of reading the INT pin.
+  `if (CAN0.checkReceive() == CAN_MSGAVAIL)`: the call never returns 0, so do not test it alone. Remove the example's
+  lines with `CAN0_INT`: its pin 2 is a Slice's E-stop.
+- **Read often enough.** The controller holds two frames. On a full bus, read at least every 0.4 ms at 500 kbit/s and every
+  0.2 ms at 1 Mbit/s for 8-byte frames, and every 0.18 ms and 0.09 ms for frames without data. Do not block the loop, and
+  set the filters to the messages you need: `MCP_ANY` in MCP_CAN_lib's `begin()` turns them off.
+- **Check for lost frames:** the overflow flags are bits 6 and 7 of EFLG, `getError()` in MCP_CAN_lib and
+  `getErrorFlags()` in arduino-mcp2515.
 
 ## On a BREAD Slice
 
@@ -89,14 +95,18 @@ and on D2 it would hold the E-stop of the whole stack at "run".
 
 - **Fits as made**, from the Slices' Nano pins: AQDO, AQEC, AQOR, AQPH, BUCK, IOCT, LVAI, RLAY, SOLR, TEMP_NANO, VCAC and
   VCDC. They leave D10 and D12 free, and D11 and D13 are free or carry SPI.
+- **VCAC:** set D7 and D8 HIGH, as outputs, before the first SPI transfer. They select its two gain pots, which share SCK
+  and MOSI.
 - **IOAC** uses D10 for its ADC. Cut the Slice's SYNC link (its JP4), then cut JP12 here and close JP3: CS is then on D4.
 - **PRTO boards:** the same choice, by what you wired to D10.
 - **Not on another Slice.** RTDM and THRM_31855 drive D12 all the time, against the MCP2515. On GDHB, DCMT, HEAT, LEPD and
   others D10 to D13 switch loads.
 - Close JP4 (INT on D3) only without a Slice, or on one whose INT link is cut: IOAC, IOCT, PRTO_THTA, SERV,
-  SOLR, TEMP_NANO and USBP have one.
-- **Never connect CAN_V+ on a Slice.** The cable would feed the Slice's 5 V and, back through its regulator, the 12 V bus
-  of the whole stack.
+  SOLR, TEMP_NANO and USBP have one. A link does not make a Slice fit: SERV and USBP use D10 themselves.
+- **Leave JP9 and JP13 open on RLAY, IOCT, SOLR, VCAC and VCDC:** they use Nano D6 or D7 themselves. On RLAY the cable's
+  SYNC could switch relay 3 on while the Nano is in reset.
+- **Never connect CAN_V+ on a Slice.** Remove R19 first, or use a cable whose pin 8 is not wired. The cable would
+  otherwise feed the Slice's 5 V and, back through its regulator, the 12 V bus of the whole stack.
 - I have not checked that a shield and a Nano fit in a Slice's case.
 
 ## Field supply
@@ -107,7 +117,7 @@ and on D2 it would hold the E-stop of the whole stack at "run".
 | Output on 5V | 300 mA in all up to 40 °C, 250 mA up to 60 °C | F1 holds 0.26 A at 40 °C and 0.20 A at 60 °C. At 10.8 V I calculate at most 0.21 A for 300 mA and 0.17 A for 250 mA |
 | Used by the board | about 90 mA with the bus busy | TJA1051 70 mA, MCP2515 10 mA, LEDs |
 | Left for the Nano and its load | about 200 mA up to 40 °C, 160 mA up to 60 °C | |
-| 5V at the Nano | about 5.0 V, 4.7 to 5.5 V | 5.31 V from U3, less D4 |
+| 5V at the Nano | about 5.0 V, 4.7 to 5.5 V | 5.31 V from U3, less diode D4 |
 | U3's loss at 300 mA from 24 V | about 0.24 W, a 35 °C rise | 87 % (TI Figure 6-10), 147.8 °C/W for the package |
 | U3's loss with little load, 20 to 50 mA | about 0.05 W from 12 V, 0.11 W from 24 V | forced PWM: it switches at 1.1 MHz whatever the load (TI Figure 6-10) |
 
@@ -124,7 +134,7 @@ and on D2 it would hold the E-stop of the whole stack at "run".
   Without R19 it is 31 A and 36 V on 1 m. Do not fit an ordinary 1206 for R19: it takes a peak of about 150 W and
   1.3 mJ. At 0.21 A, the most the field supply draws, it drops 1.0 V and loses 0.21 W.
 - **USB and the cable together** are fine only on a Nano with a diode or switch between USB and its 5V pin, as the
-  Arduino Nano has. Never do it on Arduino's 3.3 V Nanos (see JP6 below). D4 keeps the Nano's 5V out of the field
+  Arduino Nano has. Never do it on Arduino's 3.3 V Nanos (see JP6 below). Diode D4 keeps the Nano's 5V out of the field
   supply, so USB does not power the cable.
 - **The bus and the supply are not isolated.** Pins 3 and 7 of J4, the supply's 0 V, are the Nano's ground, and with USB connected it is the laptop's too. Between
   boards on separate supplies, or with a laptop on an earthed charger, current can flow along the bus ground: run the
@@ -194,7 +204,7 @@ Check these on the first boards:
 
 - The plug-in current through Q1 and the peak at U3's input, from 28.8 V, on the shortest and longest cable in use.
 - 5V at the Nano at no load and at 300 mA, from 10.8 V and 28.8 V, and U3's and F1's temperature after an hour. F1's margin is thin: check 300 mA at 10.8 V and 40 °C, and 250 mA at 10.8 V and 60 °C.
-- With USB only: no voltage on pin 8 beyond D4's leakage.
+- With USB only: no voltage on pin 8 beyond diode D4's leakage.
 - A reversed supply, floating and with USB unplugged: no current.
 - The crystal starting at both logic levels, and the bus at 1 Mbit/s with the transmit LED running.
 
