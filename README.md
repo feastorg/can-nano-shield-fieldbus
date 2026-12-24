@@ -79,13 +79,19 @@ normal operation, and driving it high makes the node listen only. J3 carries no 
   contact rating), and check the polarity before plugging in USB.
 - **The supply must not deliver more than 10 A into a short.** That is F1's limit (Bourns MF-MSMF030, 30 V, 10 A). For
   a stiffer supply, fit the MF-MSMF030/33X (33 V, 40 A), which drops in.
-- **Plugging in live:** R19 (3.3 Ω, pulse-rated) limits the charging current. Q1's body diode carries it, so its gate
-  cannot slow it. In [`hardware/sim/plug_in.cir`](hardware/sim/plug_in.cir), 28.8 V peaks at 7.8 A on 0.1 m of cable
-  and 7.2 A on 1 m, against Q1's 8 A pulse rating, and U3's input does not overshoot. Without R19 it is 31 A and 36 V
-  on 1 m. Do not fit an ordinary 1206 for R19: it takes about 190 W for 6 µs.
+- **Plugging in live:** R19 (4.7 Ω, pulse-rated) limits the charging current. Q1's body diode carries it, so its gate
+  cannot slow it. In [`hardware/sim/plug_in.cir`](hardware/sim/plug_in.cir), 28.8 V peaks at 5.7 A on 0.1 m of cable
+  and 5.4 A on 1 m (5.9 A with R19 at its -5 %), against Q1's 8 A pulse rating, and U3's input does not overshoot.
+  Without R19 it is 31 A and 36 V on 1 m. Do not fit an ordinary 1206 for R19: it takes a peak of about 150 W and
+  1.3 mJ. At 0.19 A it drops 0.9 V and loses 0.17 W.
 - **USB and the cable together** are fine. D4 keeps the Nano's 5V out of the field supply, so USB does not power the
   cable. The Nano itself must have a diode or switch between USB and its 5V pin, as the Arduino Nano does.
-- The bus and the supply are not isolated from the Nano.
+- **The bus and the supply are not isolated.** Pins 3 and 7 of J4, the supply's 0 V, are the Nano's ground, and with USB connected it is the laptop's too. Between
+  boards on separate supplies, or with a laptop on an earthed charger, current can flow along the bus ground: run the
+  laptop from its battery or use a USB isolator.
+- **After a CAN line has touched a supply, check Rt1 and Rt2.** With JP7 and JP8 closed, up to 100 mA (the
+  transceiver's limit, TJA1051 datasheet, Table 7) then flows through both, about 0.6 W in each. They are 0.125 W
+  parts. With the power off and nothing on J4, CAN_H to CAN_L must read about 124 Ω: replace both if it does not.
 
 ## Setting the jumpers
 
@@ -93,6 +99,12 @@ All are solder jumpers.
 
 - **Logic level, JP6.** As made, pads 1-2 are joined ("5V"): for a 5 V Nano. For a 3.3 V Nano, cut 1-2 first, then
   bridge 2-3 ("3V3"). It then takes up to about 15 mA from the Nano's 3V3 pin.
+- **Arduino's 3.3 V Nanos and the cable supply:**
+  - Nano 33 IoT, Nano 33 BLE and Nano RP2040 Connect: the 5V pin is open until you bridge the VUSB solder jumper, SJ1.
+    Until then the cable does not power the Nano.
+  - With SJ1 bridged, or on a Nano ESP32 (its pin is VBUS), the 5V pin is joined to the USB connector. Never connect
+    USB and the cable at the same time: the shield would feed the laptop's port.
+  - From Arduino's data sheets ABX00027, ABX00030, ABX00053 and ABX00083, read 2026-12-23.
 - **Termination, JP7 and JP8.** As made, both are closed and the board terminates the bus: 2 × 62 Ω with
   4.7 nF to GND at the middle, the split termination of NXP's AH1014 (62 Ω on page 75 and in §8.5). Keep
   them closed on the two boards at the ends of the bus, and cut both on every board between.
@@ -120,8 +132,8 @@ The firmware's MCP2515 driver must be set for a 16 MHz crystal.
 The schematic is the BOM: each fitted part carries its `MPN` and `LCSC`, a JLC part number when JLC places it or
 `hand` when it is soldered by hand. `just bom` writes `build/bom.csv`.
 
-- JLC places 42 parts, all on the bottom, so the order is a one-sided assembly.
-- By hand on the bottom: R19 and J3.
+- JLC places 43 parts, all on the bottom, so the order is a one-sided assembly.
+- By hand on the bottom: J3.
 - By hand on the top: T1, R1, C7, C9, J1, J2 and J4. Solder the small parts before J1 and J2.
 - Snap the JLC panel's rails off and sand the edge before soldering the hand parts.
 
