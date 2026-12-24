@@ -223,7 +223,7 @@ State on 2026-12-24, for the board with JP12, JP13 and R3:
   "Ready to order".
 - [ ] **BOM:** `validate_board.py --prefab` passes: 51 fitted parts, each with an MPN and a source, and a placement
   row for every part JLC places. Open: JLC's stock on the day, and that the eight parts soldered by hand can be bought.
-- [x] **DRC and ERC** (KiCad 10.0.8): 0 errors, 0 unconnected, 0 parity issues; 32 DRC and 11 ERC warnings, for
+- [x] **DRC and ERC** (KiCad 10.0.8): 0 errors, 0 unconnected, 0 parity issues; 31 DRC and 11 ERC warnings, for
   library copies and silkscreen.
 - [x] **Case and outline:** no case is made for this shield, and `--format enforce` has nothing to check.
 - [x] **Footprints:** the pads of every part JLC places agree with JLC's own footprint for it.
@@ -231,8 +231,9 @@ State on 2026-12-24, for the board with JP12, JP13 and R3:
   Samtec's SSQ page in pitch, body and height. That page gives no hole size. The tail is 0.635 mm square in the
   part's 3D model (`SSQ-115-03-T-S.step` in KiCad-Master-Lib), 0.90 mm across the corners. JLC holds a plated hole
   to +0.13 / -0.08 mm, so the 1.02 mm hole is at least 0.94 mm. Samtec's TSW page (F-226) recommends 1.02 ± 0.03 mm
-  for a 0.025 in square post, under its -LL option. J3 has the same post and a 1.00 mm hole, at least 0.92 mm.
-  J1's and J2's pads are 1.7 mm, a 0.34 mm ring; the first 1.37 mm left 0.175 mm. For two layers and 1 oz copper
+  for a 0.025 in square post, under its -LL option. J3 has the same post and the same hole.
+  J1's and J2's pads are 1.7 mm, a 0.34 mm ring; the first 1.37 mm left 0.175 mm. VIN's pad is 1.52 mm on L1's side,
+  a 0.25 mm ring, and 0.42 mm from L1's pad. For two layers and 1 oz copper
   JLC recommends 0.25 mm or more and makes no less than 0.18 mm
   ([PCB capabilities](https://jlcpcb.com/capabilities/pcb-capabilities), read 2026-12-24).
   J4's drawing numbers the contacts in its front view, 8 to 1 from the left, and not in its PCB layout.
