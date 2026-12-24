@@ -72,8 +72,11 @@ normal operation, and driving it high makes the node listen only. J3 carries no 
 | 5V at the Nano | about 5.0 V, 4.7 to 5.5 V | 5.31 V from U3, less D4 |
 | U3's loss at 300 mA from 24 V | about 0.24 W, a 35 °C rise | 87 % (TI Figure 6-9), 147.8 °C/W for the package |
 
-- **Protection:** F1 is a resettable fuse, Q1 blocks a reversed supply, and D2 (SMBJ30A) clamps at 48.4 V. U3
-  (LMR51606) withstands 70 V.
+- **Protection:** F1 is a resettable fuse, Q1 blocks a reversed supply whose 0 V is separate from the Nano's
+  ground, and D2 (SMBJ30A) clamps at 48.4 V. U3 (LMR51606) withstands 70 V.
+- **Q1 and F1 do not help if the supply's 0 V is joined to the Nano's ground,** for example through a laptop on USB.
+  Swapped wires then short the supply through that ground. Fuse the supply at its +, and check the polarity before
+  plugging in USB.
 - **The supply must not deliver more than 10 A into a short.** That is F1's limit (Bourns MF-MSMF030, 30 V, 10 A). For
   a stiffer supply, fit the MF-MSMF030/33X (33 V, 40 A), which drops in.
 - **Plugging in live:** R19 (3.3 Ω, pulse-rated) limits the charging current. Q1's body diode carries it, so its gate
@@ -129,7 +132,7 @@ Check these on the first boards:
 - The plug-in current through Q1 and the peak at U3's input, from 28.8 V, on the shortest and longest cable in use.
 - 5V at the Nano at no load and at 300 mA, from 10.8 V and 28.8 V, and U3's and F1's temperature after an hour. F1's margin is thin: check it at 10.8 V and 60 °C.
 - With USB only: no voltage on pin 8 beyond D4's leakage.
-- A reversed supply: no current.
+- A reversed supply, floating and with USB unplugged: no current.
 - The crystal starting at both logic levels, and the bus at 1 Mbit/s with the transmit LED running.
 
 ## Before ordering
