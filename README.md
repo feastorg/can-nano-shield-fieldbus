@@ -209,7 +209,7 @@ Check these on the first boards:
 - The plug-in current through Q1 and the peak at U3's input, from 28.8 V, on the shortest and longest cable in use.
 - 5V at the Nano at no load and at 300 mA, from 10.8 V and 28.8 V, and U3's and F1's temperature after an hour. F1's margin is thin: check 300 mA at 10.8 V and 40 °C, and 250 mA at 10.8 V and 60 °C.
 - With USB only: no voltage on pin 8 beyond diode D4's leakage.
-- A reversed supply, floating and with USB unplugged: no current.
+- Q1 with the meter, without power: step 2 of [the first power-up page](docs/testing.md).
 - The crystal starting at both logic levels, and the bus at 1 Mbit/s with the transmit LED running.
 
 ## Before ordering
