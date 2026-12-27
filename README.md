@@ -261,11 +261,9 @@ ERC and DRC show library warnings.
 These describe the board before r2, whose crystal was on the wrong pads and whose supply had no protection. Do not
 order from them:
 
-- `hardware/outputs/` and `hardware/outputs.zip` (Gerbers and drill files)
-- `hardware/can-nano-shields-fieldbus.csv` (parts list)
-- `hardware/can-nano-shield-fieldbus-backups/`
 - `docs/old-board/` (its supply sheet)
-- `docs/components-list.md`, and the pictures in `docs/assets/boards/` and `docs/assets/images/`
+- `docs/components-list.md`
+- `docs/assets/images/cmc_revision.jpg` (a part of its schematic)
 
 ## References
 
