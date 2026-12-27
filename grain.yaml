@@ -14,7 +14,7 @@ version:
 # ── Licensing ─────────────────────────────────────────────────────────────────
 license:
   hardware: "CERN-OHL-S-2.0"
-  firmware: null
+  firmware: "GPL-3.0-or-later"
   documentation: null
 
 # ── Repository ────────────────────────────────────────────────────────────────
@@ -121,9 +121,11 @@ hardware:
       reason: *bottom
 
 # ── Firmware ──────────────────────────────────────────────────────────────────
-firmware: null
+firmware:
+  language: "C++"
+  framework: "arduino"
 
 # ── Metadata ──────────────────────────────────────────────────────────────────
 metadata:
   tags: ["can", "mcp2515", "tja1051", "fieldbus", "shield", "nano", "pol"]
-  updated: "2026-12-24"
+  updated: "2026-12-27"
