@@ -75,6 +75,10 @@ normal operation, and driving it high makes the node listen only. J3 carries no 
 
 ## Firmware
 
+`firmware/` has only a bench test sketch, a PlatformIO project, for the steps of
+[`docs/testing.md`](docs/testing.md): it loops, sends or receives numbered frames, and prints the MCP2515's error
+counters. It has not run on hardware. For your own firmware:
+
 - Set the driver for CS on D10 and a 16 MHz crystal. D10 is what the examples of
   [arduino-mcp2515](https://github.com/autowp/arduino-mcp2515) and
   [MCP_CAN_lib](https://github.com/coryjfowler/MCP_CAN_lib) use.
