@@ -11,20 +11,23 @@ before you go on.
 
 - **You need** an Arduino Nano, the 5 V one with a diode at its USB (not a 3.3 V Nano: see [the
   jumpers](../README.md#setting-the-jumpers)); a bench supply for 12 and 24 V with a current limit and an
-  output switch; a meter; an oscilloscope; a thermometer; 22 Ω, 5 W; 1 kΩ; two RJ45 breakouts, each a jack
-  with screw terminals 1 to 8; and two short, straight network cables. From step 9 on a **second node**
-  like this one, with its own Nano.
+  output switch, neither output strapped to its earth terminal (with a laptop on USB, GND is earthed); a
+  meter; an oscilloscope; a thermometer; 22 Ω, 5 W; 1 kΩ; two wires with 0.64 mm pins; two RJ45 breakouts,
+  each a jack with screw terminals 1 to 8; and two short, straight network cables. From step 8 on a
+  **second node** like this one, with its own Nano, that has passed steps 1 to 7 itself.
 - **Three test sketches,** none of which exists yet, each a few lines on
   [arduino-mcp2515](https://github.com/autowp/arduino-mcp2515): CS on D10, crystal 16 MHz, 250 kbit/s.
-  **Loop:** `setLoopbackMode()`, sends a frame a second and prints what comes back. **Send:** ten frames a
-  second with a running number, and prints `errorCountTX()`. **Receive:** polls, and prints the number, how
-  many were missed, `errorCountRX()` and `getErrorFlags()`. None of them touches D2, D3 or D4.
+  Serial at 115200 baud. **Loop:** `setLoopbackMode()`, sends a frame a second and prints what comes back.
+  **Send:** ten frames a second with a running number, and prints `errorCountTX()`. **Receive:** polls, and
+  prints the number, how many were missed, `errorCountRX()` and `getErrorFlags()`. Send and Receive call
+  `setNormalMode()`, and Send raises its number only when `sendMessage()` returns `ERROR_OK`. Receive
+  counts from the first number it gets. None of them touches D2, D3 or D4.
 - **What a wrong 24 V feed does.** It destroys boards, and F1 stops none of it:
   - **A cable with its contacts reversed, 1 to 8,** puts the supply across CAN_H and CAN_L: 4.6 W in Rt1
     and Rt2 at 24 V, which are 0.125 W parts. They burn.
-  - **24 V on CAN_H or CAN_L alone** can exceed D1's ±24 V, and then U2 goes too.
-  - **Plus and minus swapped with a laptop on USB** shorts the supply through the laptop's ground. Q1 does
-    not help then.
+  - **24 V on CAN_H or CAN_L alone** can exceed D1's ±24 V, and burns Rt1 and Rt2 while the node sends.
+  - **Plus and minus swapped with a laptop on USB** shorts the supply through the laptop's ground if the
+    supply's minus is earthed. Q1 does not help then.
   - **This cable in a Slice_STPC, a stepper-encoder or a network switch** puts 24 V on their signal
     contacts, or a switch's 48 V on this board. Label both ends.
 - So **the feed is measured at the free plug end before every first connection,** and USB stays out until
@@ -49,11 +52,17 @@ before you go on.
    | terminal 1 (CAN_H) | terminal 2 (CAN_L) | 122 to 127 Ω (calculated) | terminals 7 and 8 read it instead: **the cable is reversed, throw it away.** Much less: a bridge. Open: JP7, JP8, Rt1 or Rt2 |
    | terminals 3 and 7, each | Nano socket GND | under 1 Ω | a dry joint at J4, or the cable |
    | terminal 8 (CAN_V+) | every other terminal | above 10 kΩ, or climbing | near 0: a bridge at J4, or D2. No supply on this board |
+   | terminal 8 | D2's banded end, on the underside | meter on diode: 0.4 to 0.8 V | open: R19, F1 or Q1 |
+   | D2's banded end | terminal 8 | meter on diode: open | Q1 is shorted or the wrong part. A reversed feed would go through: no supply on this board |
+   | terminal 3 | terminal 8 | meter on ohms: open, perhaps after a few seconds | about 100 kΩ: Q1's gate touches its drain. Anything else: Q1. No supply on this board |
    | Nano socket 5V | GND | climbs above 1 kΩ | near 0: a short near U1, U2, C7 or C9 |
    | Nano socket 5V | 3V3 | open | JP6 is closed on both sides |
    | Nano socket D10 | J3 CS | under 1 Ω | JP12 is open |
    | Nano sockets D2, D3 and D4, each | each pin of J3 | open | JP3 or JP4 is closed or bridged. On a Slice that would disturb its e-stop, INT or SYNC |
    | Nano socket RST, beside D0 | J3 RST | about 1 kΩ | near 0: R3 is bridged, and a Nano's reset would push 9.7 V into U1. Open: R3 or JP5 |
+
+   Three of these rows are for Q1. The last two of them, from D2's banded end and from terminal 3 to
+   terminal 8, prove without power that Q1 blocks a reversed feed.
 
 ## The field supply, no Nano, no USB
 
@@ -62,8 +71,8 @@ Supply at 12 V, **limit 0.1 A**, output off: plus to terminal 8 of the first bre
 does not conduct.
 
 3. **Prove the feed.** Put the second breakout on the free end. Output on: terminal 8 there reads +12 V
-   against 3 and against 7, and terminals 1, 2, 4 and 5 read 0 V against 3. Output off. Only now take the
-   second breakout off and plug that end into J4.
+   against 3 and against 7, and terminals 1, 2, 4, 5 and 6 read 0 V against 3. Output off. Only now take
+   the second breakout off and plug that end into J4.
    - Any other reading: output off, find the wrong wire or cable, and do not connect the board.
 4. Output on. The yellow LED at J4 lights. The Nano socket 5V reads 4.7 to 5.5 V, about 5.0 V (calculated),
    and the supply shows under 0.05 A. Terminals 1 and 2 read 2.0 to 3.0 V against 3 (sheet), and within 0.1
@@ -71,23 +80,18 @@ does not conduct.
    - 5V above 5.5 V: output off at once, and check R10 and R11. This feeds the Nano directly.
    - 5V missing: the voltage goes from R19 through F1, Q1, U3 and L1 to D4. Follow it. Supply at its limit:
      output off, back to step 2.
-5. **A reversed feed,** once, with no Nano and no USB. Output off, and wait 5 s: the 3 µF at U3's input are
-   then empty. Swap the two wires at the supply, limit 0.1 A. Output on: R19 reads about −12 V to GND, so
-   the feed is really reversed. The socket 5V reads 0 V, and the supply shows 0.00 A.
-   - Current flows: Q1 does not block. Do not connect this board to a bus.
-   - In both cases output off, **swap the wires back,** and repeat step 3 before you go on.
-6. **24 V.** Output off, the cable out of J4. Set 24 V, limit 0.1 A, and repeat step 3 with 24 V. Then plug
+5. **24 V.** Output off, the cable out of J4. Set 24 V, limit 0.1 A, and repeat step 3 with 24 V. Then plug
    in, output on: 5V reads as in step 4, and the supply shows less current than at 12 V. Output off, and
    set 12 V again.
 
 ## With a Nano
 
-7. **USB alone.** Load the sketch Loop with the Nano on the desk. Take the two field wires off the supply,
+6. **USB alone.** Load the sketch Loop with the Nano on the desk. Take the two field wires off the supply,
    and clip the 1 kΩ and the meter between their ends. Fit the Nano, USB in: the 5V pin on the underside
    reads 4.3 to 4.9 V (calculated), and the meter under 0.5 V, my own limit: D4 keeps USB off the cable.
    USB out, 1 kΩ and meter off.
-   - 2 V or more: D4 is shorted or turned round.
-8. **Field supply and USB together.** The cable out of J4, the wires back on the supply, 12 V, limit 0.3 A,
+   - **0.5 V or more**: D4 leaks or is shorted.
+7. **Field supply and USB together.** The cable out of J4, the wires back on the supply, 12 V, limit 0.3 A,
    and step 3 again. Plug in. The supply on first, then USB: 5V stays between 4.7 and 5.5 V. The sketch
    reports that the MCP2515 answers, and every frame comes back with its number. That proves SPI, the reset
    and the crystal, but not U2 or the bus. Switch off.
@@ -96,34 +100,39 @@ does not conduct.
 
 ## Two nodes
 
-9. **The bus, with everything off.** Join the two breakouts: 1 to 1, 2 to 2, 3 to 3, 7 to 7, 8 to 8. Leave
+8. **The bus, with everything off.** Join the two breakouts: 1 to 1, 2 to 2, 3 to 3, 7 to 7, 8 to 8. Leave
    4, 5 and 6 open. The supply stays on the first breakout, and both cables have passed step 2. With
    neither cable in, output on: at both breakouts 8 reads +12 V against 3 and 7, and 1 and 2 read 0 V.
    Output off, then plug in the cables and both nodes. Terminal 1 to 2 reads 60 to 65 Ω (calculated): two
    terminations.
    - About 124 Ω: one end is not terminated, or a wire is open. About 41 Ω: a third termination. Every node
      between the ends needs JP7 and JP8 cut.
-10. **Frames.** Send on this board, Receive on the other. 12 V, limit 0.6 A, on first, then USB. The bus
-    joins the grounds of both nodes: use one laptop for both, or run them from their batteries. A thousand
-    frames arrive, none is missed, the error counts and flags stay at 0, and the sender's green LED
-    flickers. Then switch off, swap the two sketches, and repeat.
-    - `errorCountTX()` climbs to 128 and nothing arrives: the other node does not acknowledge. Check 1 and
-      2 for a swap, the bit rate, and 5V at both nodes.
-11. **The lines on the oscilloscope.** Its ground on terminal 3: it is earthed, and so is GND from now on.
+9. **Frames.** Send on this board, Receive on the other. 12 V, limit 0.6 A, on first, then USB. The bus
+   joins the grounds of both nodes: use one laptop for both, or run them from their batteries. Open both
+   serial monitors first: opening one can reset its Nano. The sender's count may stand at up to 128 until
+   the receiver runs, and then falls by one a frame: wait until it reads 0. A thousand frames arrive, none
+   is missed, the error counts and flags stay at 0, and the sender's green LED flickers. Then switch off,
+   swap the two sketches, and repeat.
+   - `errorCountTX()` climbs to 128 and nothing arrives: the other node does not acknowledge. Check 1 and 2
+     for a swap, the bit rate, and 5V at both nodes.
+10. **The lines on the oscilloscope.** Its ground on terminal 3: it is earthed, and so is GND from now on.
     At rest terminals 1 and 2 sit at 2.0 to 3.0 V. During a frame 1 goes to 2.75 to 4.5 V, 2 to 0.5 to 2.25
-    V, and the difference is 1.5 to 3 V (sheet).
+    V, and the difference is 1.5 to 3 V (sheet). The shortest pulse is 4 µs. 2 or 8 µs: the crystal setting
+    is wrong in both sketches.
     - One line does not move: check JP1 or JP2, and U2. In both cases take the oscilloscope off.
 
 ## At its limits
 
-12. **The field supply at its load.** Switch off, and unplug the second node. Take the Nano out, and put
-    the 22 Ω from the socket 5V to the socket GND between RST and VIN. 12 V, limit 0.3 A, for 30 minutes:
-    about 0.23 A in the resistor, and 0.13 A from the supply (both calculated). 5V stays at 4.7 V or more,
-    and U3, F1, Q1 and R19 on the underside stay under 85 °C, my own limit. Then output off, the cable out,
-    24 V, step 3, and once more. Switch off, let it cool, and take the resistor off.
+11. **The field supply at its load.** Switch off, and take the second node's cable out at its breakout.
+    Take the Nano out, and put the 22 Ω, on the two wires and clear of the board, from the socket 5V to the
+    socket GND between RST and VIN. 12 V, limit 0.3 A, for 30 minutes: about 0.23 A in the resistor, and
+    0.13 A from the supply (both calculated). 5V stays at 4.7 V or more, and U3, F1, Q1 and R19 on the
+    underside stay under 85 °C, my own limit. Then output off, the cable out of J4 and out of its breakout,
+    24 V, output on: at both breakouts 8 reads +24 V against 3 and 7, and 1 and 2 read 0 V. Output off, the
+    cable in again, and once more. Switch off, let it cool, and take the resistor off.
     - 5V falls away and comes back after cooling: F1 trips. Write down the current and the room
       temperature, and load the board less.
-13. **The bus.** The cable out, 12 V, and the feed proved as in step 9. Then both Nanos in, and both nodes
+12. **The bus.** The cable out, 12 V, and the feed proved as in step 8. Then both Nanos in, and both nodes
     on. 500 kbit/s in both sketches, 200 frames a second, for 30 minutes: no frame is missed, 5V stays at
     4.7 V or more on both, and U2 under 85 °C.
     - Frames missed and the error counts at 0: the receiving sketch is too slow. Error counts above 0: go
@@ -132,15 +141,17 @@ does not conduct.
 **On a Slice: never with contact 8 wired.** The cable would feed the Slice's 5 V and, back through its
 regulator, the 12 V of the whole stack. Take R19 off first, or use a cable without wire 8, and measure that
 contact 8 is dead. Then, with a Slice from the list [On a BREAD Slice](../README.md#on-a-bread-slice) that
-has passed its own page, on the bench supply, repeat that Slice's e-stop step: it must work as before.
+has passed its own page, on the bench supply, J3 at the end where that Slice's Nano has its USB, repeat
+that Slice's e-stop step: it must work as before.
 
 **After any wrong feed:** everything off, unplug J4, and measure terminal 1 to 2 as in step 2. If it is not
-122 to 127 Ω, replace Rt1 and Rt2. Then repeat steps 4 and 8.
+122 to 127 Ω, replace Rt1 and Rt2. Then the three rows for Q1 in step 2, and only then steps 4 and 7.
 
-**A board that passes this page is still not ready for** 28.8 V, plugging in live, 40 °C or more, more than
-two nodes, a long cable, 1 Mbit/s, nodes on separate supplies (nothing is isolated), or a stack on a Loaf.
-Also not tested: the cable's E-stop and SYNC, SLT and INT. The README's [bench
-list](../README.md#bench-bring-up) has the plug-in current and the supply's corners.
+**A board that passes this page is still not ready for** 28.8 V, plugging in live, USB and 24 V together, a
+reversed feed under power, 40 °C or more, more than two nodes, a long cable, 1 Mbit/s, nodes on separate
+supplies (nothing is isolated), or a stack on a Loaf. Also not tested: the cable's E-stop and SYNC, SLT and
+INT. The README's [bench list](../README.md#bench-bring-up) has the plug-in current and the supply's
+corners.
 
 ## Results
 
@@ -152,13 +163,13 @@ stamp, both nodes, the library's version and the instruments.
 | --- | --- | --- | --- |
 | Board's stamp, second node, library, instruments |  |  |  |
 | 2: 1 to 2 / 8 to the others | 122 to 127 Ω / above 10 kΩ |  |  |
+| 2: terminal 8 to D2's band / swapped / terminal 3 to 8 | 0.4 to 0.8 V / open / open |  |  |
 | 4: 5V / current at 12 V | 4.7 to 5.5 V / under 0.05 A |  |  |
-| 5: 5V / current, reversed | 0 V / 0.00 A |  |  |
-| 6: 5V at 24 V | 4.7 to 5.5 V |  |  |
-| 7: 5V on USB / contact 8 over 1 kΩ | 4.3 to 4.9 V / under 0.5 V |  |  |
-| 9: 1 to 2, two nodes | 60 to 65 Ω |  |  |
-| 10: frames missed of 1000, each way | 0 |  |  |
-| 11: 1 / 2 during a frame | 2.75 to 4.5 V / 0.5 to 2.25 V |  |  |
-| 12: lowest 5V / hottest part, 12 V and 24 V | 4.7 V or more / under 85 °C |  |  |
-| 13: frames missed / lowest 5V / U2 | 0 / 4.7 V or more / under 85 °C |  |  |
-| 3 and 8: as written | yes |  |  |
+| 5: 5V at 24 V | 4.7 to 5.5 V |  |  |
+| 6: 5V on USB / contact 8 over 1 kΩ | 4.3 to 4.9 V / under 0.5 V |  |  |
+| 8: 1 to 2, two nodes | 60 to 65 Ω |  |  |
+| 9: frames missed of 1000, each way | 0 |  |  |
+| 10: 1 / 2 during a frame | 2.75 to 4.5 V / 0.5 to 2.25 V |  |  |
+| 11: lowest 5V / hottest part, 12 V and 24 V | 4.7 V or more / under 85 °C |  |  |
+| 12: frames missed / lowest 5V / U2 | 0 / 4.7 V or more / under 85 °C |  |  |
+| 3 and 7: as written | yes |  |  |
